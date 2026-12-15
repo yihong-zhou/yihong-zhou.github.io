@@ -1,44 +1,78 @@
 ---
-layout: page
+layout: default
 title: Teaching
 permalink: /teaching/
-eyebrow: Teaching & supervision
-description: Postgraduate supervision, lab stewardship, and hands-on teaching in AI and smart grids.
+description: Student supervision at Oxford and teaching in machine learning and smart grids at Edinburgh.
 nav: true
 nav_order: 3
+bilingual: true
+back_to_top: false
 ---
 
-<div class="teaching-page">
-  <div class="teaching-intro">
-    My teaching contributions span postgraduate supervision, lab operations, and hands-on support for core courses in data analysis, machine learning, and smart grids.
-  </div>
+<article class="language-panels academic-page">
+  <h1 class="post-title"><span class="lang-panel lang-panel-en">{{ page.title }}</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">教学与指导</span></h1>
 
-  <div class="teaching-timeline">
-    <section class="teaching-block">
-      <div class="teaching-institution">
-        <img src="/assets/img/oxford-crest.png" alt="University of Oxford crest">
-        <div><span>Current</span><h3>University of Oxford</h3><p class="teaching-meta">Postdoctoral period</p></div>
+  <section class="home-section">
+    <div class="home-heading">
+      <h2 class="teaching-school">
+        <img src="{{ '/assets/img/oxford-crest.png' | relative_url }}" alt="">
+        <span class="lang-panel lang-panel-en">University of Oxford</span>
+        <span class="lang-panel lang-panel-zh" lang="zh-Hans">牛津大学</span>
+      </h2>
+      <span class="lang-panel lang-panel-en">Present</span>
+      <span class="lang-panel lang-panel-zh" lang="zh-Hans">目前</span>
+    </div>
+    <dl class="academic-list lang-panel lang-panel-en">
+      <div>
+        <dt>Student supervision</dt>
+        <dd>I’ve co-supervised three DPhil students and five MSc and undergraduate dissertation projects.</dd>
       </div>
-      <div class="teaching-contribution-grid">
-        <div><strong>8</strong><span>students and theses co-supervised</span></div>
-        <div><strong>Lab</strong><span>server and code-space stewardship</span></div>
+      <div>
+        <dt>Research computing</dt>
+        <dd>I manage the servers and shared coding environment for the <a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>.</dd>
       </div>
-      <ul>
-        <li><strong>Co-supervision:</strong> 3 DPhil students and 5 MSc/Undergraduate theses.</li>
-        <li><strong>Lab service:</strong> Server and code-space manager for the Power System Architecture Lab.</li>
-      </ul>
-    </section>
+    </dl>
+    <dl class="academic-list lang-panel lang-panel-zh" lang="zh-Hans">
+      <div>
+        <dt>学生指导</dt>
+        <dd>我在牛津参与指导了 3 名博士生，以及 5 项硕士论文和本科毕业设计。</dd>
+      </div>
+      <div>
+        <dt>实验室计算环境</dt>
+        <dd>我负责维护<a href="https://psaloxford.github.io/">电力系统架构实验室</a>的服务器和共享开发环境。</dd>
+      </div>
+    </dl>
+  </section>
 
-    <section class="teaching-block">
-      <div class="teaching-institution">
-        <img src="/assets/img/edinburgh-crest.png" alt="University of Edinburgh crest">
-        <div><span>2022–2023</span><h3>The University of Edinburgh</h3><p class="teaching-meta">Teaching Assistant · Jan 2022 – May 2023</p></div>
+  <section class="home-section">
+    <div class="home-heading">
+      <h2 class="teaching-school">
+        <img src="{{ '/assets/img/edinburgh-crest.png' | relative_url }}" alt="">
+        <span class="lang-panel lang-panel-en">The University of Edinburgh</span>
+        <span class="lang-panel lang-panel-zh" lang="zh-Hans">爱丁堡大学</span>
+      </h2>
+      <span class="lang-panel lang-panel-en">Jan 2022 – May 2023</span>
+      <span class="lang-panel lang-panel-zh" lang="zh-Hans">2022 年 1 月至 2023 年 5 月</span>
+    </div>
+    <dl class="academic-list lang-panel lang-panel-en">
+      <div>
+        <dt>Teaching assistant</dt>
+        <dd>I taught lab sessions and marked coursework for <em>Data Analysis and Machine Learning</em> and <em>Distributed Energy Resources and Smart Grids</em>.</dd>
       </div>
-      <div class="teaching-recognition"><i class="fa-solid fa-award" aria-hidden="true"></i> EUSA Teaching Award Nomination · Outstanding Course · 2023</div>
-      <ul>
-        <li><strong>Courses:</strong> Data Analysis and Machine Learning; Distributed Energy Resources and Smart Grids.</li>
-        <li><strong>Role:</strong> Lab demonstrator and marker across both courses.</li>
-      </ul>
-    </section>
-  </div>
-</div>
+      <div>
+        <dt>Teaching Awards</dt>
+        <dd>Outstanding Course nomination, Edinburgh University Students’ Association (EUSA), 2023.</dd>
+      </div>
+    </dl>
+    <dl class="academic-list lang-panel lang-panel-zh" lang="zh-Hans">
+      <div>
+        <dt>课程助教</dt>
+        <dd>我担任《数据分析与机器学习》和《分布式能源与智能电网》两门课的助教，负责实验课教学和作业批改。</dd>
+      </div>
+      <div>
+        <dt>教学奖提名</dt>
+        <dd>2023 年获爱丁堡大学学生会（EUSA）教学奖“杰出课程”提名。</dd>
+      </div>
+    </dl>
+  </section>
+</article>

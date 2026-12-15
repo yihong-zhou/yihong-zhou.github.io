@@ -1,140 +1,102 @@
 ---
 layout: default
 ---
-<div class="post about-page">
-  <header class="post-header">
-    <span class="page-eyebrow">Researcher · Engineer · Collaborator</span>
-    <h1 class="post-title">Dr Yihong Zhou <span class="zh-name">(周羿宏)</span></h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<div class="language-panels">
+  <div class="about-page">
+    <section class="home-profile" aria-labelledby="profile-name">
+      {% assign portrait = page.profile.image | prepend: '/assets/img/' %}
+      {% include figure.liquid path=portrait sizes="(max-width: 879px) 160px, 272px" loading="eager" alt="Yihong Zhou" cache_bust=true %}
+      <div class="home-identity">
+        <h1 id="profile-name">Dr Yihong Zhou <span lang="zh-Hans">周羿宏</span></h1>
+        <p class="lang-panel lang-panel-en" lang="en">
+          Postdoctoral Research Associate<br>
+          <a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>, <a href="https://www.ox.ac.uk/">University of Oxford</a>
+        </p>
+        <p class="lang-panel lang-panel-zh" lang="zh-Hans">
+          博士后研究员<br>
+          <a href="https://www.ox.ac.uk/">牛津大学</a> · <a href="https://psaloxford.github.io/">电力系统架构实验室</a>
+        </p>
+      </div>
 
-  <article class="about-layout">
-    {% if page.profile %}
-      <aside class="profile about-sidebar">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
+      <div class="home-bio">{{ content }}</div>
 
-        {% if page.profile.position %}
-          <div class="profile-position">
-            <span>{{ page.profile.position.eyebrow }}</span>
-            <strong>{{ page.profile.position.title }}</strong>
-            <a href="{{ page.profile.position.url }}" target="_blank" rel="noopener noreferrer">{{ page.profile.position.institution }}</a>
-            <small>{{ page.profile.position.unit }}</small>
-          </div>
-        {% endif %}
-        
-        {% if page.profile.address %}
-        <div class="address">
-          {{ page.profile.address }}
+      <div class="home-contact">
+        <a href="mailto:{{ site.data.socials.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+        <span class="home-cvs">
+          <a href="{{ '/assets/pdf/Yihong_Zhou_CV_en.pdf' | relative_url | bust_file_cache }}"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>English CV</a>
+          <a href="{{ '/assets/pdf/Yihong_Zhou_CV_zh.pdf' | relative_url | bust_file_cache }}" lang="zh-Hans"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>中文简历</a>
+        </span>
+      </div>
+    </section>
+
+    {% if page.announcements.enabled and site.news != blank %}
+      <section class="home-section">
+        <div class="home-heading">
+          <h2><span class="lang-panel lang-panel-en">News</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">近期动态</span></h2>
+          <a href="{{ '/news/' | relative_url }}">
+            <span class="lang-panel lang-panel-en">All news</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部动态</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
-        {% endif %}
-
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-
-        <div class="social">
-          <ul class="profile-links">
-            {% if site.data.socials.email %}
-              <li>
-                <a href="mailto:{{ site.data.socials.email | encode_email }}">
-                  <i class="fa-solid fa-envelope"></i>
-                  <span>Email</span>
-                </a>
-              </li>
-            {% endif %}
-            {% if site.data.socials.scholar_userid %}
-              <li>
-                <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">
-                  <i class="ai ai-google-scholar"></i>
-                  <span>Google Scholar</span>
-                </a>
-              </li>
-            {% endif %}
-            {% if site.data.socials.linkedin_username %}
-              <li>
-                <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-linkedin"></i>
-                  <span>LinkedIn</span>
-                </a>
-              </li>
-            {% endif %}
-            {% if site.data.socials.github_username %}
-              <li>
-                <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i>
-                  <span>GitHub</span>
-                </a>
-              </li>
-            {% endif %}
-            {% if site.data.socials.orcid_id %}
-              <li>
-                <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener noreferrer">
-                  <i class="ai ai-orcid"></i>
-                  <span>ORCID</span>
-                </a>
-              </li>
-            {% endif %}
-            {% if site.data.socials.research_gate_profile %}
-              <li>
-                <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}" target="_blank" rel="noopener noreferrer">
-                  <i class="ai ai-researchgate"></i>
-                  <span>ResearchGate</span>
-                </a>
-              </li>
-            {% endif %}
-          </ul>
-
-          <div class="contact-note profile-contact-note">
-            {{ site.contact_note }}
-          </div>
-        </div>
-      </aside>
+        <ul class="home-timeline">
+          {% assign news = site.news | sort: 'date' | reverse %}
+          {% for item in news limit: page.announcements.limit %}
+            <li>
+              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">
+                <span class="lang-panel lang-panel-en">{{ item.date | date: '%-d %b %Y' }}</span>
+                <span class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.date | date: '%Y年%-m月%-d日' }}</span>
+              </time>
+              {% if item.summary %}
+                <div class="lang-panel lang-panel-en">{{ item.summary.en | markdownify }}</div>
+                <div class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.summary.zh | default: item.summary.en | markdownify }}</div>
+              {% elsif item.inline %}
+                <div>{{ item.content | emojify }}</div>
+              {% else %}
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
     {% endif %}
 
-    <div class="about-main">
-      <div class="clearfix">{{ content }}</div>
+    <section class="home-section">
+      <div class="home-heading">
+        <h2><span class="lang-panel lang-panel-en">Selected publications</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">代表作</span></h2>
+        <a href="{{ '/publications/' | relative_url }}">
+          <span class="lang-panel lang-panel-en">Full list</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部论文</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      {% for paper in page.featured_papers %}
+        {% assign paper_key = paper[0] %}
+        {% nocite paper_key %}
+      {% endfor %}
+      {% bibliography --group_by none --cited_in_order --template home_paper %}
+    </section>
 
-      <!-- News -->
-      {% if page.announcements and page.announcements.enabled %}
-        <h2>
-          <a href="{{ '/news/' | relative_url }}" class="section-link">News</a>
-        </h2>
-        {% include news.liquid limit=true %}
-      {% endif %}
-
-      <!-- Latest posts -->
-      {% if page.latest_posts and page.latest_posts.enabled %}
-        <h2>
-          <a href="{{ '/blog/' | relative_url }}" class="section-link">Latest posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-      {% endif %}
-
-      <!-- Selected papers -->
-      {% if page.selected_papers %}
-        <h2>
-          <a href="{{ '/publications/' | relative_url }}" class="section-link">Featured publications</a>
-        </h2>
-        {% include selected_papers.liquid %}
-      {% endif %}
-
-      {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-        {% include newsletter.liquid center=true %}
-      {% endif %}
-    </div>
-  </article>
+    <section class="home-section">
+      <div class="home-heading">
+        <h2><span class="lang-panel lang-panel-en">Academic service</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术服务</span></h2>
+        <a href="{{ '/talks/' | relative_url }}">
+          <span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <ul class="home-timeline">
+        <li>
+          <time datetime="2026">2026</time>
+          <span class="lang-panel lang-panel-en">Special Session Chair, IEEE EI<sup>2</sup> (Shanghai) and IEEE I&amp;CPS Asia (Kunming).</span>
+          <span class="lang-panel lang-panel-zh" lang="zh-Hans">IEEE EI<sup>2</sup>（上海）及 IEEE I&amp;CPS Asia（昆明）专题分会主席。</span>
+        </li>
+        <li>
+          <time datetime="2025">2025</time>
+          <span class="lang-panel lang-panel-en">Organiser and Chair, Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility.</span>
+          <span class="lang-panel lang-panel-zh" lang="zh-Hans">在牛津大学组织并主持“面向电网边缘灵活性的安全 AI 智能体”研讨会。</span>
+        </li>
+      </ul>
+    </section>
+  </div>
 </div>

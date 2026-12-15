@@ -22,6 +22,10 @@
 
     <!-- Content -->
     <div class="container mt-5" role="main">
+      {% if page.bilingual %}
+        <input class="lang-toggle-input" type="radio" name="home-lang" id="home-lang-en" checked>
+        <input class="lang-toggle-input" type="radio" name="home-lang" id="home-lang-zh">
+      {% endif %}
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

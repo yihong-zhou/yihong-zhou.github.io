@@ -4,16 +4,13 @@
   {% endif %}
 
   <div class="container site-footer-inner">
-    <div class="site-footer-intro">
-      <a class="site-footer-brand" href="{{ '/' | relative_url }}">Yihong Zhou <span>周羿宏</span></a>
-      <p>Safe, scalable intelligence for future power systems.</p>
-    </div>
-
     <nav class="site-footer-links" aria-label="Contact and profile links">
       <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
       <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Scholar</a>
       <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener noreferrer">ORCID</a>
+      <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}" target="_blank" rel="noopener noreferrer">ResearchGate</a>
     </nav>
 
     <div class="site-footer-meta">

@@ -1,0 +1,26 @@
+---
+---
+{% assign highlight = page.featured_papers[entry.key] %}
+{% assign record = '/publications/' | relative_url | append: '#' | append: entry.key %}
+<article class="home-paper">
+  <a class="home-paper-figure" href="{{ record }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache }}" loading="lazy" alt="">
+  </a>
+  <div>
+    <h3><a href="{{ record }}">{{ entry.title }}</a></h3>
+    <p class="home-paper-authors">
+      {%- for author in entry.author_array -%}
+        {%- unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless -%}
+        {% if author.last == 'Zhou' and author.first == 'Yihong' %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}
+      {%- endfor -%}
+    </p>
+    <p class="home-paper-venue"><cite>{{ entry.journal }}</cite>, {{ entry.year }}</p>
+    <p class="lang-panel lang-panel-en">{{ highlight.en }}</p>
+    <p class="lang-panel lang-panel-zh" lang="zh-Hans">{{ highlight.zh }}</p>
+    <div class="home-paper-links">
+      {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+      {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
+      {% if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif %}
+    </div>
+  </div>
+</article>
