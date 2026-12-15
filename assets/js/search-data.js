@@ -18,14 +18,14 @@ ninja.data = [{
           },
         },{id: "nav-teaching",
           title: "Teaching",
-          description: "Postgraduate supervision, lab stewardship, and hands-on teaching in AI and smart grids.",
+          description: "Student supervision at Oxford and teaching in machine learning and smart grids at Edinburgh.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/teaching/";
           },
         },{id: "nav-talks",
           title: "Talks",
-          description: "Selected talks, panels, conference presentations, and workshops connecting research with practice.",
+          description: "Conference talks, panels and workshops on power systems, electricity markets and AI data centres.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/talks/";
@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-collaboration",
           title: "Collaboration",
-          description: "Academic and industry partnerships in safe, scalable decision-making for future power systems.",
+          description: "Joint research on electricity demand, network constraints and the operation of AI data centres with Yihong Zhou at the University of Oxford.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/collaboration/";
@@ -94,8 +94,8 @@ ninja.data = [{
           section: "News",},{id: "news-our-preprint-supervised-reinforcement-learning-for-the-coordination-of-distributed-energy-resources-is-now-available-on-arxiv",
           title: 'Our preprint Supervised Reinforcement Learning for the Coordination of Distributed Energy Resources is...',
           description: "",
-          section: "News",},{id: "news-i-spoke-on-ai-data-centres-power-burden-or-future-grid-flexibility-backbone-during-london-climate-action-week-presenting-our-latest-work-on-data-centre-grid-intelligence-and-compute-flexibility-at-the-zero-institute-university-of-oxford",
-          title: 'I spoke on AI Data Centres: Power Burden or Future Grid Flexibility Backbone?...',
+          section: "News",},{id: "news-at-london-climate-action-week-i-spoke-on-ai-data-centres-power-burden-or-future-grid-flexibility-backbone-at-the-university-of-oxford-s-zero-institute-we-discussed-how-flexible-grid-connections-could-allow-more-computing-capacity-in-areas-where-electricity-supply-is-limited",
+          title: 'At London Climate Action Week, I spoke on AI Data Centres: Power Burden...',
           description: "",
           section: "News",},{id: "news-our-preprint-decision-focused-scenario-generation-and-selection-for-efficient-and-robust-grid-dispatch-is-now-available-on-arxiv",
           title: 'Our preprint Decision-Focused Scenario Generation and Selection for Efficient and Robust Grid Dispatch...',
