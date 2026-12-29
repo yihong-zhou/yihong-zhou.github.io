@@ -24,8 +24,8 @@ featured_papers:
 ---
 
 <div class="lang-panel lang-panel-en" lang="en">
-  <p>{{ site.data.research.data_centres.en }} I work on power grid operation, multi-agent learning and large-scale optimisation.</p>
+  <p>My research is focused on power grid operation, multi-agent learning and large-scale optimisation. I'm recently in particular working on data centre flexibility, trying to make this critical digital infrastructure more friendly to the grid while having minimal impact on compute.</p>
 </div>
 <div class="lang-panel lang-panel-zh" lang="zh-Hans">
-  <p>{{ site.data.research.data_centres.zh }}我的研究方向包括电网运行、多智能体学习和大规模优化。</p>
+  <p>我的研究聚焦于电网运行、多智能体学习和大规模优化。最近，我尤其关注数据中心的用电灵活性，希望在尽量不影响计算任务的前提下，让这一关键数字基础设施对电网更加友好。</p>
 </div>

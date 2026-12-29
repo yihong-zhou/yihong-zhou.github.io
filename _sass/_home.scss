@@ -50,7 +50,8 @@
     line-height: 1.63;
 
     p {
-      text-wrap: balance;
+      text-align: justify;
+      text-wrap: wrap;
     }
   }
 
@@ -187,6 +188,7 @@
 }
 
 .academic-page .home-heading,
+#experience .home-heading,
 #publications .home-heading {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--global-divider-color);
@@ -201,18 +203,22 @@
 }
 
 .about-page .home-background {
-  display: grid;
-  gap: 1.3rem;
-  margin-top: 1.35rem;
+  --crest-size: 4.5rem;
 
   li {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 1.25rem;
-    font-size: 0.94rem;
+    grid-template-columns: var(--crest-size) minmax(0, 1fr);
+    gap: 0.28rem 1.7rem;
+    padding-block: 1.55rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   img {
+    width: var(--crest-size);
+    height: var(--crest-size);
+    grid-row: 1 / span 3;
+    align-self: center;
+    object-fit: contain;
     background: white;
     border-radius: 50%;
   }
@@ -222,9 +228,48 @@
   }
 
   h3 {
-    font-size: 1rem;
-    margin: 0 0 0.25rem;
-    line-height: 1.4;
+    align-self: center;
+    font-size: 1.17rem;
+    font-weight: 650;
+    margin: 0 0 0.2rem;
+    line-height: 1.35;
+  }
+
+  p {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .years,
+  .years span {
+    color: var(--global-text-color-light);
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 881px) {
+    .doctoral-degree {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 0.5rem;
+    }
+
+    .thesis::before {
+      content: "\00b7";
+      margin-right: 0.5rem;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .thesis {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 0.2rem;
+    }
   }
 }
 
@@ -482,8 +527,34 @@
     align-items: center;
   }
 
-  .about-page .home-background li {
-    gap: 0.85rem;
+  .about-page .home-background {
+    --crest-size: 3.25rem;
+
+    li {
+      gap: 0.6rem 1rem;
+      padding-block: 1.25rem;
+    }
+
+    img {
+      grid-row: 1;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      text-wrap: balance;
+    }
+
+    p {
+      grid-column: 1 / -1;
+      font-size: 0.95rem;
+      column-gap: 0.75rem;
+    }
+
+    .years,
+    .years span {
+      font-size: 0.875rem;
+    }
   }
 
   .about-page .home-timeline,
