@@ -49,6 +49,10 @@
     font-size: 1.075rem;
     line-height: 1.63;
 
+    @media (min-width: 681px) {
+      max-width: 31.5rem;
+    }
+
     p {
       text-align: justify;
       text-wrap: wrap;
