@@ -32,14 +32,14 @@ ninja.data = [{
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Academic CV · Updated September 2026.",
+          description: "English and Chinese CVs of Dr Yihong Zhou, University of Oxford.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
           },
         },{id: "nav-collaboration",
           title: "Collaboration",
-          description: "Joint research on electricity demand, network constraints and the operation of AI data centres with Yihong Zhou at the University of Oxford.",
+          description: "Research collaboration with Yihong Zhou at the University of Oxford on AI data centres, large-scale power grid operation, learning and optimisation.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/collaboration/";

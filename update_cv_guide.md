@@ -35,12 +35,14 @@ The build script uses:
 
 - `pdflatex` for `main.tex`
 - `xelatex` for `Chinese.tex`
+- Ghostscript (`gs`) to render the first page of each CV for the website preview
 
 It updates:
 
 - `assets/pdf/Yihong_Zhou_CV.pdf`
 - `assets/pdf/Yihong_Zhou_CV_en.pdf`
 - `assets/pdf/Yihong_Zhou_CV_zh.pdf`
+- `assets/pdf/Yihong_Zhou_CV_en.png` and `assets/pdf/Yihong_Zhou_CV_zh.png`
 
 4. Commit and push the website repo:
 
@@ -48,7 +50,9 @@ It updates:
 git add assets/cv/Yihong-Zhou-CV \
   assets/pdf/Yihong_Zhou_CV.pdf \
   assets/pdf/Yihong_Zhou_CV_en.pdf \
-  assets/pdf/Yihong_Zhou_CV_zh.pdf
+  assets/pdf/Yihong_Zhou_CV_zh.pdf \
+  assets/pdf/Yihong_Zhou_CV_en.png \
+  assets/pdf/Yihong_Zhou_CV_zh.png
 
 git commit -m "Update CV PDFs"
 git push
