@@ -16,13 +16,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-teaching",
-          title: "Teaching",
-          description: "Student supervision at Oxford and teaching in machine learning and smart grids at Edinburgh.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/teaching/";
-          },
         },{id: "nav-talks",
           title: "Talks",
           description: "Conference talks, panels and workshops on power systems, electricity markets and AI data centres.",
