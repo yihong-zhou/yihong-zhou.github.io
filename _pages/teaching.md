@@ -3,6 +3,7 @@ layout: default
 title: Teaching
 permalink: /teaching/
 description: Student supervision at Oxford and teaching in machine learning and smart grids at Edinburgh.
+title_zh: 教学
 nav: true
 nav_order: 3
 bilingual: true

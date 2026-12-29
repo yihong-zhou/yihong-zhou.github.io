@@ -17,15 +17,12 @@
 
   <!-- Body -->
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
-      {% if page.bilingual %}
-        <input class="lang-toggle-input" type="radio" name="home-lang" id="home-lang-en" checked>
-        <input class="lang-toggle-input" type="radio" name="home-lang" id="home-lang-zh">
-      {% endif %}
+    <div class="container" id="main-content" role="main" tabindex="-1">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

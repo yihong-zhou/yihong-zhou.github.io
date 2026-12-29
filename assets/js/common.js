@@ -1,26 +1,18 @@
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract")
-    .not(".featured-publications-grid a.abstract")
-    .click(function () {
-      $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-      $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-      $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-    });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+  $(".links button[aria-controls]").not(".featured-publications-grid button.abstract").on("click", function () {
+    const opening = this.getAttribute("aria-expanded") !== "true";
+    for (const button of this.parentElement.querySelectorAll("button[aria-controls]")) {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      const expanded = opening && button === this;
+      button.setAttribute("aria-expanded", String(expanded));
+      panel.hidden = !expanded;
+      panel.classList.toggle("open", expanded);
+    }
   });
 
   // Featured publications: open abstract in a large modal window.
   if ($(".featured-publications-grid").length) {
-    $(".featured-publications-grid a.abstract").text("Read more");
+    $(".featured-publications-grid button.abstract").text("Read more");
 
     if (!$("#featured-abstract-modal").length) {
       $("body").append(`
@@ -43,7 +35,7 @@ $(document).ready(function () {
       `);
     }
 
-    $(document).on("click", ".featured-publications-grid a.abstract", function (e) {
+    $(document).on("click", ".featured-publications-grid button.abstract", function (e) {
       e.preventDefault();
 
       const card = $(this).closest("li");

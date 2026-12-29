@@ -3,6 +3,7 @@ layout: default
 title: Talks
 permalink: /talks/
 description: Conference talks, panels and workshops on power systems, electricity markets and AI data centres.
+title_zh: 学术报告
 nav: true
 nav_order: 4
 bilingual: true

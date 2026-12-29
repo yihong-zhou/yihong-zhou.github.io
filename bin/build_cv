@@ -5,10 +5,12 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CV_DIR="${ROOT_DIR}/assets/cv/Yihong-Zhou-CV"
 PDF_DIR="${ROOT_DIR}/assets/pdf"
 
-if ! command -v latexmk >/dev/null 2>&1; then
-  echo "error: latexmk is not installed or not on PATH" >&2
-  exit 1
-fi
+for tool in latexmk gs; do
+  if ! command -v "${tool}" >/dev/null 2>&1; then
+    echo "error: ${tool} is not installed or not on PATH" >&2
+    exit 1
+  fi
+done
 
 if [ ! -f "${CV_DIR}/main.tex" ] || [ ! -f "${CV_DIR}/Chinese.tex" ]; then
   echo "error: CV TeX files were not found in ${CV_DIR}" >&2
@@ -27,6 +29,12 @@ cp main.pdf "${PDF_DIR}/Yihong_Zhou_CV.pdf"
 echo "Building Chinese CV with xelatex..."
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error Chinese.tex
 cp Chinese.pdf "${PDF_DIR}/Yihong_Zhou_CV_zh.pdf"
+
+for lang in en zh; do
+  base="${PDF_DIR}/Yihong_Zhou_CV_${lang}"
+  gs -q -dSAFER -dBATCH -dNOPAUSE -dFirstPage=1 -dLastPage=1 -sDEVICE=png16m \
+    -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r160 -sOutputFile="${base}.png" "${base}.pdf"
+done
 
 latexmk -C main.tex Chinese.tex
 rm -rf .output

@@ -1,0 +1,273 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==================== 页面与字体设置 ====================
+\usepackage[left=0.5in, top=0.5in, right=0.5in, bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage{fontawesome5}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{dashrule}
+
+% --- 中文支持 (必须使用 XeLaTeX 编译) ---
+\usepackage{xeCJK}
+\setCJKmainfont[Path=/System/Library/Fonts/]{STHeiti Medium.ttc}
+% 如果在 Overleaf 上, 通常自带 Fandol 系列字体, 无需额外配置
+% 如果在本地 Windows 编译, 可以取消下面注释使用宋体:
+% \setCJKmainfont{SimSun}
+% 如果在本地 Mac 编译, 可以取消下面注释使用平黑:
+% \setCJKmainfont{PingFang SC}
+
+% 定义颜色
+\definecolor{darkblue}{RGB}{0,0,139}
+\definecolor{graytext}{RGB}{100,100,100}
+\definecolor{jcrcolor}{RGB}{178,34,34} % 用于JCR分区的醒目颜色 (Firebrick)
+
+% 链接设置
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=magenta,
+    urlcolor=darkblue,
+}
+
+% ==================== 格式微调 ====================
+
+% 标题格式
+\titleformat{\section}
+  {\large\bfseries\raggedright} % 中文简历通常不需要 scshape (小型大写)
+  {}{0em}
+  {}
+  [\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+
+% 列表格式
+\setlist[itemize]{noitemsep, topsep=2pt, parsep=0pt, partopsep=0pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=2pt, parsep=0pt, partopsep=0pt, leftmargin=*}
+\setlist[enumerate,1]{label={[\arabic*]}}
+
+% 自定义名字宏 (加上备注)
+\newcommand{\name}[1]{\textbf{#1}}
+\newcommand{\myname}{\textbf{Yihong Zhou (本人)}}
+% JCR 分区宏
+\newcommand{\jcr}[1]{{\small \color{jcrcolor} \textbf{[#1]}}}
+
+% 去掉页码
+\pagestyle{empty}
+
+\emergencystretch=1em
+\interlinepenalty=10000
+\begin{document}
+
+% ==================== Header ====================
+\begin{center}
+    {\huge \textbf{周羿宏 (Yihong ZHOU)}} \\[4pt]
+    {\large 牛津大学 $\cdot$ 博士后研究员} \\[6pt]
+
+    \small
+    \faEnvelope\ \href{mailto:yihong.zhou@eng.ox.ac.uk}{yihong.zhou@eng.ox.ac.uk} \quad \textbar \quad
+    \faPhone\ +44 07540143206 \quad \textbar \quad
+    \faMapMarker\ 英国, 牛津 \\
+
+    \vspace{3pt}
+    \faHome\ \href{https://yihong-zhou.github.io/}{个人主页} \quad \textbar \quad
+    \faGraduationCap\ \href{https://scholar.google.com/citations?hl=en&user=cY3c6eUAAAAJ&view_op=list_works&sortby=pubdate}{谷歌学术 (引用: 407)} \quad \textbar \quad
+    \faOrcid\ \href{https://orcid.org/0000-0002-5015-8661}{ORCID}
+\end{center}
+
+\vspace{-15pt}
+
+\section{牛津大学经历与科研贡献}
+\begin{itemize}
+    \item \textbf{牛津大学} \textit{博士后研究员} \hfill 2025/06--至今
+    \item \textbf{牛津大学} \textit{访问博士生} \hfill 2024/04--2025/04
+    \item \textbf{科研项目与人才培养: }参与 ARIA 资助的 SAGEflex 项目, 研发面向电网边缘灵活性的安全人工智能; 在牛津大学\textbf{协助指导 3 名博士生, 5 名硕士/本科毕业设计}
+    \item \textbf{协作研究成果: }以第一作者与团队提出 GradMAP, 实现\textbf{1000 个智能体}在嵌入三相交流潮流约束, 无参数共享条件下, \textbf{单张 GPU 约 15 分钟完成训练}; 合作开发 JAX 批量交流潮流方法, 在\textbf{2000 节点英国输电网实现 14 倍以上加速} (均为预印本)
+    \item \textbf{成果转化: }以第一作者开展真机 GPU 数据中心一次调频验证, 成果发表于 \textit{IEEE Transactions on Industry Applications}; 作为\textbf{第一发明人}, 相关专利于 2026 年 1 月由牛津大学创新中心 (OUI) 向 UKIPO 提交
+    \item \textbf{科研组织: }在牛津大学及国际学术会议等活动中, 多次担任\textbf{会议主席, 分会主席及受邀报告专家}, 参与学术交流组织与国际科研合作
+\end{itemize}
+\section{基金支持}
+\noindent\textbf{获批创业资助及参与的研究项目总资助合计: 约 \pounds950,000 (约 95 万英镑) }
+\begin{itemize}
+    \item \textbf{ZERO Institute Founders Programme} \hfill \textbf{\pounds100,000}\\
+    牛津大学, 首届入选创业者 \hfill 2026/10--2027/10\\
+    获气候科技创业资助, 支持科研成果商业化与孵化, \href{https://zero.ox.ac.uk/zero-is-hiring-founders-programme-offers-3-positions-to-develop-climate-tech-ventures/}{项目介绍}
+    \item \textbf{SAGEflex} \hfill \textbf{\pounds500,000}\\
+    牛津大学, \textbf{申请书指定研究员 } \hfill 2025/03--2026/05\\
+    英国 ARIA 资助; 项目负责人: Prof Thomas Morstyn, Prof Jakob Foerster
+    \item \textbf{JAXPAC} \hfill \textbf{\pounds350,000}\\
+    牛津大学, \textbf{申请书指定研究员 } \hfill 2027/01--2027/12\\
+    Ofgem 已获批项目, 面向 GPU 的快速并行交流潮流计算; 项目负责人: Prof Thomas Morstyn
+\end{itemize}
+{\small\color{graytext}合计包含 ZERO 创业资助 \pounds100,000, 以及本人作为 申请书指定研究员 参与的两个研究项目总资助 \pounds850,000}
+
+% ==================== EDUCATION ====================
+\section{教育背景}
+
+% --- PhD Edinburgh ---
+\noindent \textbf{爱丁堡大学} \textbf{博士} \hfill 2021/11--2025/09 \\
+研究方向: 分布式能源与电网灵活性 (Unlocking Grid Flexibility of Distributed Energy Resources) \\
+{\small 导师: Prof Thomas Morstyn, Prof Gareth Harrison, Dr Wei Sun \\
+答辩委员: Prof Pierre Pinson, Prof Daniel Friedrich}
+
+\vspace{4pt}
+
+% --- MSc Edinburgh ---
+\noindent \textbf{爱丁堡大学} \textbf{理学硕士} \hfill 2020/09--2021/09 \\
+专业: 人工智能 \ \hfill {均分: 80.4/100 (Distinction)} \\
+{\small \color{graytext} \textit{*注: Distinction 为英国学位最高等级, 分数线为 70/100}}
+
+\vspace{4pt}
+
+% --- BEng NCEPU ---
+\noindent \textbf{华北电力大学} \textbf{工学学士} \hfill 2016/09--2020/07 \\
+专业: 电气工程及其自动化 \hfill 均分: 90.63/100
+
+\section{其他工作经历}
+\begin{itemize}
+    \item \textbf{爱丁堡大学助教} (2022/01--2023/05): 数据分析与机器学习, 分布式能源与智能电网
+    \item \textbf{爱丁堡大学研究助理} (2022/02--2022/07): 苏格兰边境智能本地能源系统可行性评估
+    \item \textbf{华北电力大学研究助理} (2019/08--2020/07): 家庭能源与电动汽车集群机器学习算法
+\end{itemize}
+
+% ==================== AWARDS & HONORS ====================
+\section{获奖荣誉}
+\begin{itemize}
+    \item 2025: \textbf{Top 3 Best Note Paper (最佳短论文前三名)}, ACM e-Energy Conference (能源互联网领域顶会), 荷兰.
+    \item 2023: \textbf{EUSA 杰出教学奖提名}, 爱丁堡大学全校级提名
+    \item 2021: \textbf{工程学院奖学金}, 爱丁堡大学
+\end{itemize}
+
+
+% ==================== PUBLICATIONS ====================
+\clearpage
+\section{发表论文}
+{\small
+
+% ---------------- Part 1: First / Corresponding Author ----------------
+\noindent\textbf{\normalsize 一, 主要代表作 (第一 / 唯一通讯 / 共同第一作者)} \\
+% {\color{graytext}\footnotesize (Selected Publications: First, Co-first, or Corresponding Author)}
+
+\vspace{-8pt}
+\noindent \textit{\textbf{同行评议期刊}}
+\begin{enumerate}[label={[J\arabic*]}]
+    % --- 2026/In Press ---
+    \item \myname, Y. Xia, H. Yang, and T. Morstyn. ``Strengthened and faster linear approximation to joint chance constraints with wasserstein ambiguity.'' \textit{INFORMS Journal on Computing}, 2026. doi: \href{https://doi.org/10.1287/ijoc.2024.1073}{10.1287/ijoc.2024.1073}. \href{https://arxiv.org/abs/2412.12992}{arXiv:2412.12992}. \hfill \textbf{[运筹学UTD24顶刊]} \textbf{[新锐1区TOP]}
+
+    \item \myname\ and T. Morstyn. ``Grid-Intelligent AI Data Centres for Primary Response.'' \textit{IEEE Transactions on Industry Applications}, 2026. doi: 10.1109/TIA.2026.3678552. \textbf{首个在真机GPU验证的数据中心一次调频工作} \null\hfill \jcr{JCR Q1}
+
+    \item A. Paredes, \myname$^\dagger$, J.A. Aguado, and T. Morstyn. ``Independent Aggregators securing End User Wasserstein Distributionally Robust Flexibility through Bilevel Incentives.'' \textit{Applied Energy} 409, 127484, 2026. (\textit{\textsuperscript{$\dagger$}通讯作者}) \\ \null\hfill \textbf{[新锐1区TOP]} \jcr{JCR Q1}
+
+    \item H. Deng*, \myname*, T. Morstyn, and Y. Wang. ``Supervised Reinforcement Learning for the Coordination of Distributed Energy Resources.'' \textit{Electric Power Systems Research} 263, 113743, 2027. \href{https://doi.org/10.1016/j.epsr.2026.113743}{doi}. \href{https://arxiv.org/abs/2606.24947}{arXiv:2606.24947}. (\textit{*共同一作}) \hfill \jcr{JCR Q2}
+
+    % --- Published ---
+    \item \myname, C. Essayeh, and T. Morstyn. ``Aggregated feasible active power region for distributed energy resources with a distributionally robust joint probabilistic guarantee.'' \textit{IEEE Transactions on Power Systems} 40(1), 556--571, 2024. \\ \null \hfill \textbf{[新锐1区TOP]} \jcr{JCR Q1}
+
+    \item \myname, C. Essayeh, S. Darby, and T. Morstyn. ``Evaluating the social benefits and network costs of heat pumps as an energy crisis intervention.'' \textit{iScience} 27(2), 2024. \hfill \jcr{Cell 子刊 / JCR Q1}
+
+    \item \myname, C. Essayeh, and T. Morstyn. ``A novel surrogate polytope method for day-ahead virtual power plant scheduling with joint probabilistic constraints.'' \textit{Electric Power Systems Research} 234, 110623, 2024. (PSCC Special Issue) \hfill \jcr{JCR Q2}
+
+    \item \myname, Z. Ding, Q. Wen, and Y. Wang. ``Robust load forecasting towards adversarial attacks via Bayesian learning.'' \textit{IEEE Transactions on Power Systems} 38(2), 1445--1459, 2022. \hfill \textbf{[新锐1区TOP]} \jcr{JCR Q1}
+
+    \item \myname, C. Essayeh, and T. Morstyn. ``Datasets of Great Britain primary substations integrated with household heating information.'' \textit{Data in Brief} 54, 110483, 2024. \hfill \jcr{JCR Q3}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent \textit{\textbf{会议, 预印本与技术报告}}
+\begin{enumerate}[label={[CP\arabic*]}]
+    \item Y. Zhou, \myname, T. Morstyn, and Y. Wang. ``Decision-Focused Scenario Generation and Selection for Efficient and Robust Grid Dispatch.'' \href{https://arxiv.org/abs/2607.05830}{arXiv:2607.05830}.
+
+    % --- Conferences ---
+    \item \myname, A. Paredes, C. Essayeh, and T. Morstyn. ``Evaluating and Comparing the Potentials in Primary Response for GPU and CPU Data Centers.'' \textit{IEEE PES General Meeting (PESGM)}, pp. 1--5, 2024. \\ \null \hfill {[IEEE PES 年会 / 顶会]}
+
+    % --- Preprints ---
+    \item \myname, H. Yang, and T. Morstyn. ``FICA: Faster Inner Convex Approximation of Chance Constrained Grid Dispatch with Decision-Coupled Uncertainty.'' \href{https://arxiv.org/abs/2506.18806}{arXiv:2506.18806}. ({500x 计算加速}). 拟投 \textit{IEEE Transactions on Power Systems}.
+
+    \item \myname, H. Zeng, and T. Morstyn. ``GradMAP: Gradient-Based Multi-Agent Proximal Learning for Grid-Edge Flexibility.'' \href{https://arxiv.org/abs/2604.24549}{arXiv:2604.24549}. ({1000个智能体, 无参数共享, 嵌入三相交流潮流约束, 单张GPU约15分钟训练}).
+
+    \item \myname, D. Cope, J. Foerster, and T. Morstyn. ``JAX-Based Batched AC Power Flow for GPU Acceleration and AI Ecosystem Integration.'' \href{https://arxiv.org/abs/2605.14103}{arXiv:2605.14103}. 在审 \textit{IEEE Power Engineering Letters}. ({2000节点英国输电网AC潮流14倍以上加速}).
+
+    \item \myname, A. Paredes, C. Essayeh, and T. Morstyn. ``AI-focused HPC data centers can provide more power grid flexibility and at lower cost.'' \href{https://arxiv.org/abs/2410.17435}{arXiv:2410.17435}. 拟投 \textit{Applied Energy}.
+
+
+    % --- Report ---
+    \item \myname, et al. ``Assessment of options for a smart, resilient and low-carbon multi-vector energy system in the Scottish Borders.'' Published by \textit{EnergyREV}, UK, July 2023. \hfill {[英国 EnergyREV 智库报告]}
+\end{enumerate}
+
+\noindent\hdashrule{\textwidth}{0.5pt}{2pt 2pt}
+
+% ---------------- Part 2: Co-authored ----------------
+\vspace{8pt}
+\noindent\textbf{\normalsize 二, 合作发表论文}
+\begin{enumerate}[label={[Co\arabic*]}]
+    \item F. Michelon, \myname, and T. Morstyn. ``Large language model interface for home energy management systems.'' \textit{ACM e-Energy}, 2025. \hfill \mbox{\textbf{[ACM 能源互联网顶会]}}
+
+    \item A. Paredes, \myname, J.A. Aguado, and T. Morstyn. ``Optimal Reliability Thresholds for Stochastic Flexibility Aggregators in European Reserve Markets.'' \textit{Electric Power Systems Research} 262, 113693, 2027. \\ \null \hfill \jcr{JCR Q2}
+
+    \item T. Morstyn, \myname, and I. Whitfield. ``Multiscale Grid Intelligence to Fight AI Data Centre Grid Defection: Unlocking a Faster, Cheaper and Cleaner On-Grid AI Rollout'' \textit{IEEE Energy Sustainability Magazine} 2(1), 29--45, 2026. doi: 10.1109/ESM.2025.3628276. \hfill \textbf{[IEEE新刊]}
+
+    \item A. Paredes, \myname, C. Essayeh, et al. ``Exploiting Data Centres and Local Energy Communities Synergies for Market Participation.'' \textit{IEEE ISGT Europe}, 2024.
+
+    \item Y. Xia, \myname, I. Savelli, and T. Morstyn. ``Bilevel Transmission Expansion Planning with Joint Chance-Constrained Dispatch.'' \href{https://arxiv.org/abs/2505.11273}{arXiv:2505.11273}. 在审 \textit{IEEE Transactions on Smart Grid}.
+
+    \item Y. Zhou, \myname, T. Morstyn, and Y. Wang. ``Decision-focused Learning for Local Energy Communities Management Under Uncertainty.'' 在审 \textit{IEEE Transactions on Smart Grid} (第二轮).
+
+    \item J. Hu, H. Zhou, \myname, et al. ``Flexibility prediction of aggregated electric vehicles and domestic hot water systems in smart grids.'' \textit{Engineering} 7(8), 1101--1114, 2021. \hfill \jcr{JCR Q1}
+
+    \item H. Zhou, \myname, et al. ``LSTM-based energy management for electric vehicle charging in commercial-building prosumers.'' \textit{Journal of Modern Power Systems and Clean Energy (MPCE)} 9(5), 1205--1216, 2021. \hfill \jcr{\mbox{JCR Q1}}
+
+    \item H. Zhou, \myname, et al. ``Real-time Optimization Scheduling Strategy for Aggregated Electric Vehicles Supported by Artificial Intelligence Technology.'' \textit{Power System Technology (电网技术)}, 2021. \hfill {[中文核心]}
+\end{enumerate}
+}
+
+% ==================== PATENTS ====================
+\section{政策贡献}
+\begin{itemize}
+    \item \textbf{英国议会环境审计委员会书面证据共同作者} (2026): 参与 ZERO Institute 协调的联合提交, 回应英国数据中心可持续发展风险与机遇调查 (议题 1--5); 2026 年 5 月 21 日公布, \href{https://committees.parliament.uk/writtenevidence/164756/html/}{书面证据 DCU0033}
+\end{itemize}
+
+\section{专利与知识产权}
+
+\begin{itemize}
+    \item \textbf{专利申请} (2026年1月提交; \textbf{第一发明人}): 围绕``AI数据中心为电网提供快速一次调频服务的方法''的专利申请, 已由牛津大学创新中心 (OUI) 向英国知识产权局 (UKIPO) 提交, 并由 J A Kemp LLP 提供专业专利支持
+\end{itemize}
+
+% ==================== ACADEMIC ACTIVITIES ====================
+\section{学术活动与社会服务}
+\small
+\noindent \textbf{受邀报告与研讨会组织}
+\begin{itemize}
+    \item 2027 (待举行): \textbf{受邀报告专家及圆桌嘉宾}, IEEE PES General Meeting (PESGM) AI 数据中心专题; 报告题目暂定为 ``Unlocking Multi-Scale Grid Intelligence from AI Data Centres''
+    \item 2027 (待举行): \textbf{受邀报告专家}, 牛津大学 Oxford Energy Society; 主题: 人工智能与能源系统的未来 (Hilary 学期, 日期待定)
+
+    \item 202610 (待举行): \textbf{受邀内部报告与交流}, 牛津大学; 与国资委及央企访问团讨论研究工作与潜在合作机会
+    \item 2026: 圆桌嘉宾 (Panelist), ``Internetification of the Electric Grid'', \textit{The Internet meets the Electricity Grid: Technical Standards and Societal Challenges}, IRTF SUSTAIN RG Workshop, 德国帕绍大学
+    \item 2026: 演讲嘉宾与圆桌嘉宾, ``AI Data Centres: Power Burden or Future Grid Flexibility Backbone?'', London Climate Action Week, 牛津大学 The ZERO Institute
+    \item 2026: 口头报告, Power Systems Computation Conference (PSCC), 塞浦路斯利马索尔
+    \item 2026: 受邀参与, ``Sustainability and Safety at the Frontier of AI Workshop'', Royal Academy of Engineering (英国皇家工程院), London
+    \item 2026: 圆桌嘉宾 (Panelist), ``Reinventing Future Electricity Markets with AI'', IEEE PES 国际年度会议, 香港
+    \item 2026: 分会主席 (Special Session Chair), ``AI-Enabled Optimization for Integrated Energy and Transportation Systems in Smart Cities'', IEEE I\&CPS Asia, 昆明
+    \item 2026: 分会主席 (Special Session Chair), ``Key Technologies for Collaborative Planning and Operation of Source-network-load-storage in New-Type Power Systems'', IEEE EI$^2$ 2026, 上海
+    \item 2025: 面向产业界报告, ``Large Language Models, Home Energy Management Systems, and Virtual Power Plants'', EcoFlow
+    \item 2025: \textbf{会议主席与组织者}, Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility, 牛津大学 Sa{\"\i}d 商学院
+    \item 2025: 分会主席 (Session Chair), GW4 Exeter Workshop, 埃克塞特大学
+    \item 2025: 特邀讲座, 华北电力大学, 北京
+    \item 2024: 口头报告, Power Systems Computation Conference (PSCC / 电力系统计算会议), 巴黎
+\end{itemize}
+
+\vspace{4pt}
+
+\noindent \textbf{学术兼职}
+\begin{itemize}
+    \item \textbf{期刊/会议审稿人}: \textit{Joule} (Cell旗下能源旗舰子刊), \textit{Nature Communications} (Nature子刊), \textit{IEEE Transactions on Power Systems}, \textit{IEEE Transactions on Smart Grid}, \textit{IEEE Transactions on Energy Markets, Policy and Regulation}, \textit{IEEE Transactions on Industry Applications}, \textit{IEEE Transactions on Industrial Informatics}, \textit{Electric Power Systems Research} 等
+
+    \item \textbf{会议审稿人}: Power Systems Computation Conference (PSCC), IEEE Power \& Energy Society General Meeting (PESGM)
+
+\end{itemize}
+
+\end{document}

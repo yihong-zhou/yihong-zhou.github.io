@@ -1,21 +1,29 @@
-<footer class="site-footer mt-5" role="contentinfo">
+<footer class="site-footer" role="contentinfo">
   {% if site.newsletter.enabled %}
     {% include newsletter.liquid %}
   {% endif %}
 
   <div class="container site-footer-inner">
-    <nav class="site-footer-links" aria-label="Contact and profile links">
-      <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
-      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Scholar</a>
-      <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener noreferrer">ORCID</a>
-      <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-    </nav>
+    {% unless page.layout == 'about' %}
+      <nav class="site-footer-links" aria-label="Contact and profile links">
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+      </nav>
+    {% endunless %}
 
     <div class="site-footer-meta">
       <span>&copy; {{ site.time | date: '%Y' }} Yihong Zhou</span>
-      <span>Oxford, United Kingdom</span>
+      {% unless page.layout == 'about' %}<span>Oxford, United Kingdom</span>{% endunless %}
+      {% if site.back_to_top and page.back_to_top != false %}
+        <a class="footer-top" href="#main-content">
+          <span class="lang-panel lang-panel-en">Back to top</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">返回顶部</span>
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </a>
+      {% endif %}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>
       {% endif %}

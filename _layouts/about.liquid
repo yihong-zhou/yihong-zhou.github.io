@@ -1,72 +1,40 @@
 ---
 layout: default
 ---
+{% assign english_cv = '/assets/pdf/Yihong_Zhou_CV_en.pdf' | relative_url | bust_file_cache %}
+{% assign chinese_cv = '/assets/pdf/Yihong_Zhou_CV_zh.pdf' | relative_url | bust_file_cache %}
 <div class="language-panels">
   <div class="about-page">
     <section class="home-profile" aria-labelledby="profile-name">
       {% assign portrait = page.profile.image | prepend: '/assets/img/' %}
-      {% include figure.liquid path=portrait sizes="(max-width: 879px) 160px, 272px" loading="eager" alt="Yihong Zhou" cache_bust=true %}
-      <div class="home-identity">
-        <h1 id="profile-name">Dr Yihong Zhou <span lang="zh-Hans">周羿宏</span></h1>
-        <p class="lang-panel lang-panel-en" lang="en">
-          Postdoctoral Research Associate<br>
-          <a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>, <a href="https://www.ox.ac.uk/">University of Oxford</a>
-        </p>
-        <p class="lang-panel lang-panel-zh" lang="zh-Hans">
-          博士后研究员<br>
-          <a href="https://www.ox.ac.uk/">牛津大学</a> · <a href="https://psaloxford.github.io/">电力系统架构实验室</a>
-        </p>
+      <div class="home-portrait">
+        {% include figure.liquid path=portrait sizes="(max-width: 680px) 112px, 194px" loading="eager" alt="Yihong Zhou" cache_bust=true %}
       </div>
-
+      <div class="home-identity">
+        <h1 id="profile-name">
+          <span class="lang-panel lang-panel-en">Dr Yihong Zhou <span class="second-name" lang="zh-Hans">周羿宏</span></span>
+          <span class="lang-panel lang-panel-zh" lang="zh-Hans">周羿宏博士 <span class="second-name" lang="en">Yihong Zhou</span></span>
+        </h1>
+        <p class="lang-panel lang-panel-en">
+          Postdoctoral Research Associate<span class="affiliation-comma">,</span> <a href="https://www.ox.ac.uk/">University of Oxford</a>
+        </p>
+        <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a>博士后研究员</p>
+      </div>
       <div class="home-bio">{{ content }}</div>
-
       <div class="home-contact">
-        <a href="mailto:{{ site.data.socials.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
-        <a href="https://github.com/{{ site.data.socials.github_username }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-        <span class="home-cvs">
-          <a href="{{ '/assets/pdf/Yihong_Zhou_CV_en.pdf' | relative_url | bust_file_cache }}"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>English CV</a>
-          <a href="{{ '/assets/pdf/Yihong_Zhou_CV_zh.pdf' | relative_url | bust_file_cache }}" lang="zh-Hans"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>中文简历</a>
-        </span>
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        <span class="lang-panel lang-panel-en"><a href="{{ english_cv }}">English CV</a></span>
+        <span class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="{{ chinese_cv }}">中文简历</a></span>
       </div>
     </section>
 
-    {% if page.announcements.enabled and site.news != blank %}
-      <section class="home-section">
-        <div class="home-heading">
-          <h2><span class="lang-panel lang-panel-en">News</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">近期动态</span></h2>
-          <a href="{{ '/news/' | relative_url }}">
-            <span class="lang-panel lang-panel-en">All news</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部动态</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-        <ul class="home-timeline">
-          {% assign news = site.news | sort: 'date' | reverse %}
-          {% for item in news limit: page.announcements.limit %}
-            <li>
-              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">
-                <span class="lang-panel lang-panel-en">{{ item.date | date: '%-d %b %Y' }}</span>
-                <span class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.date | date: '%Y年%-m月%-d日' }}</span>
-              </time>
-              {% if item.summary %}
-                <div class="lang-panel lang-panel-en">{{ item.summary.en | markdownify }}</div>
-                <div class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.summary.zh | default: item.summary.en | markdownify }}</div>
-              {% elsif item.inline %}
-                <div>{{ item.content | emojify }}</div>
-              {% else %}
-                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
-
-    <section class="home-section">
+    <section id="publications" class="home-section">
       <div class="home-heading">
         <h2><span class="lang-panel lang-panel-en">Selected publications</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">代表作</span></h2>
         <a href="{{ '/publications/' | relative_url }}">
-          <span class="lang-panel lang-panel-en">Full list</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部论文</span>
+          <span class="lang-panel lang-panel-en">All <span class="publications-label">publications</span></span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部论文</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
@@ -77,13 +45,69 @@ layout: default
       {% bibliography --group_by none --cited_in_order --template home_paper %}
     </section>
 
-    <section class="home-section">
+    <section id="experience" class="home-section">
+      <div class="home-heading">
+        <h2><span class="lang-panel lang-panel-en">Experience and education</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">工作与教育经历</span></h2>
+        <a href="{{ '/cv/' | relative_url }}">CV <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <ul class="home-background">
+        <li>
+          <img src="{{ '/assets/img/oxford-crest.png' | relative_url }}" loading="lazy" width="44" height="44" alt="">
+          <div class="lang-panel lang-panel-en">
+            <h3>University of Oxford</h3>
+            <p>Postdoctoral Research Associate, 2025 to present</p>
+            <p>Visiting PhD Student, 2024&ndash;2025</p>
+          </div>
+          <div class="lang-panel lang-panel-zh" lang="zh-Hans">
+            <h3>牛津大学</h3>
+            <p>博士后研究员，2025 年至今</p>
+            <p>访问博士生，2024 至 2025 年</p>
+          </div>
+        </li>
+        <li>
+          <img src="{{ '/assets/img/edinburgh-crest.png' | relative_url }}" loading="lazy" width="44" height="44" alt="">
+          <div class="lang-panel lang-panel-en">
+            <h3>University of Edinburgh</h3>
+            <p>PhD, 2025. Thesis: <a href="{{ '/publications/' | relative_url }}#zhou2025unlocking">Unlocking Grid Flexibility of Distributed Energy Resources</a></p>
+            <p>MSc in Artificial Intelligence, 2021</p>
+          </div>
+          <div class="lang-panel lang-panel-zh" lang="zh-Hans">
+            <h3>爱丁堡大学</h3>
+            <p>博士，2025 年。<a href="{{ '/publications/' | relative_url }}#zhou2025unlocking">博士论文</a>研究分布式能源的电网灵活性。</p>
+            <p>人工智能硕士，2021 年</p>
+          </div>
+        </li>
+        <li>
+          <img src="{{ '/assets/img/ncepu-crest.png' | relative_url }}" loading="lazy" width="44" height="44" alt="">
+          <div class="lang-panel lang-panel-en">
+            <h3>North China Electric Power University</h3>
+            <p>BEng in Electrical Engineering and its Automation, 2020</p>
+          </div>
+          <div class="lang-panel lang-panel-zh" lang="zh-Hans">
+            <h3>华北电力大学</h3>
+            <p>电气工程及其自动化学士，2020 年</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    {% if page.announcements.enabled and site.news != blank %}
+      <section id="news" class="home-section">
+        <div class="home-heading">
+          <h2><span class="lang-panel lang-panel-en">News</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">近期动态</span></h2>
+          <a href="{{ '/news/' | relative_url }}">
+            <span class="lang-panel lang-panel-en">Archive</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部动态</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        {% assign latest = site.news | sort: 'date' | reverse | slice: 0, page.announcements.limit %}
+        {% include news.liquid items=latest compact=true %}
+      </section>
+    {% endif %}
+
+    <section id="service" class="home-section">
       <div class="home-heading">
         <h2><span class="lang-panel lang-panel-en">Academic service</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术服务</span></h2>
-        <a href="{{ '/talks/' | relative_url }}">
-          <span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
       </div>
       <ul class="home-timeline">
         <li>
@@ -97,6 +121,29 @@ layout: default
           <span class="lang-panel lang-panel-zh" lang="zh-Hans">在牛津大学组织并主持“面向电网边缘灵活性的安全 AI 智能体”研讨会。</span>
         </li>
       </ul>
+      <div class="home-contact">
+        <a href="{{ '/teaching/' | relative_url }}"><span class="lang-panel lang-panel-en">Teaching</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">教学</span></a>
+        <a href="{{ '/talks/' | relative_url }}"><span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span></a>
+        <a href="{{ '/collaboration/' | relative_url }}"><span class="lang-panel lang-panel-en">Collaboration</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研究合作</span></a>
+      </div>
+    </section>
+
+    <section id="contact" class="home-section">
+      <div class="home-heading">
+        <h2><span class="lang-panel lang-panel-en">Contact</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">联系方式</span></h2>
+      </div>
+      <p class="lang-panel lang-panel-en"><a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>, <a href="https://www.ox.ac.uk/">University of Oxford</a></p>
+      <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a><a href="https://psaloxford.github.io/">电力系统架构实验室</a></p>
+      <div class="home-contact">
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
+        <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+        <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}">ResearchGate</a>
+        <a href="{{ english_cv }}">English CV</a>
+        <a href="{{ chinese_cv }}" lang="zh-Hans">中文简历</a>
+      </div>
     </section>
   </div>
 </div>

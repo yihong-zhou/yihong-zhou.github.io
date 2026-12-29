@@ -1,3 +1,32 @@
 data_centres:
   en: I want to make AI data centres grid-friendly, bringing more compute to even constrained grids.
   zh: 我希望让 AI 数据中心的用电更好地适应电网，让供电容量有限的地区也能部署更多算力。
+
+interests:
+  - title:
+      en: AI data centres
+      zh: AI 数据中心
+    intro: data_centres
+    references:
+      - {label: IEEE TIA, key: zhou2026gridintelligent}
+      - {label: IEEE Energy Sustainability Magazine, key: morstyn2025multiscale}
+  - title:
+      en: Large-scale power grid operation
+      zh: 大规模电网运行
+    description:
+      en: How much flexibility can thousands of devices reliably provide? I study how to aggregate their capacity and schedule them under uncertainty while respecting network limits.
+      zh: 成千上万台设备能可靠地提供多少灵活性？我研究如何聚合这些资源，在不确定条件下制定满足电网运行约束的调度方案。
+    references:
+      - {label: GradMAP, key: zhou2026gradmap}
+      - {label: FICA, key: zhou2025fica}
+      - {label: IEEE TPWRS (Aggregation), key: zhou2024aggregated}
+  - title:
+      en: Large-scale learning and optimisation methods
+      zh: 大规模学习与优化方法
+    description:
+      en: I work on scalable multi-agent learning and faster approximations for joint chance constraints. With GradMAP, we trained 1,000 agents without parameter sharing, using differentiable three-phase AC load flow.
+      zh: 我研究大规模多智能体学习和联合机会约束的快速近似方法。我们在 GradMAP 中引入可微三相交流潮流计算，在不共享参数的情况下训练了 1,000 个智能体。
+    references:
+      - {label: SAGEflex, forthcoming: true}
+      - {label: GradMAP, key: zhou2026gradmap}
+      - {label: INFORMS JoC, key: zhou2024strengthened}
