@@ -2,14 +2,16 @@
   {% for item in include.items %}
     <li>
       <time datetime="{{ item.date | date: '%Y-%m-%d' }}">
-        <span class="lang-panel lang-panel-en">{{ item.date | date: '%-d %b %Y' }}</span>
-        <span class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.date | date: '%Y年%-m月%-d日' }}</span>
+        <span>{% if page.locale == 'zh' %}{{ item.date | date: '%Y年%-m月%-d日' }}{% else %}{{ item.date | date: '%-d %b %Y' }}{% endif %}</span>
       </time>
       {% if item.summary.zh %}
-        <div class="lang-panel lang-panel-en">
-          {% if include.compact and item.summary.en %}{{ item.summary.en | markdownify }}{% else %}{{ item.content }}{% endif %}
-        </div>
-        <div class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.summary.zh | markdownify }}</div>
+        {% if page.locale == 'zh' %}
+          <div class="lang-panel lang-panel-zh" lang="zh-Hans">{{ item.summary.zh | markdownify }}</div>
+        {% else %}
+          <div class="lang-panel lang-panel-en">
+            {% if include.compact and item.summary.en %}{{ item.summary.en | markdownify }}{% else %}{{ item.content }}{% endif %}
+          </div>
+        {% endif %}
       {% elsif item.inline %}
         <div>{{ item.content | emojify }}</div>
       {% else %}

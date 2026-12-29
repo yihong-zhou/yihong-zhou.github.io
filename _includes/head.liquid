@@ -1,11 +1,9 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 {% if page.bilingual %}
-  <script>
-    try {
-      if (sessionStorage.getItem("site-language") === "zh-Hans") document.documentElement.lang = "zh-Hans";
-    } catch {}
-  </script>
+  <link rel="alternate" hreflang="en" href="{{ page.english_url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ page.chinese_url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.english_url | absolute_url }}">
 {% endif %}
 
 <!-- Bootstrap & MDB -->

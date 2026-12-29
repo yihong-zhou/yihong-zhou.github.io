@@ -249,6 +249,12 @@ summary:focus-visible {
 }
 
 #language-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.75rem;
+  color: var(--global-text-color);
+  font-weight: 400;
   white-space: nowrap;
   font-size: 0.9rem;
 

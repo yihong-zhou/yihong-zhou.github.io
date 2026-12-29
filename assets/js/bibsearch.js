@@ -24,7 +24,13 @@ function filterItems() {
 
   // Highlighting is optional; the search itself also works across markup boundaries.
   highlightSearchTerm({ search, selector });
-  status.textContent = search ? (count ? count + (count === 1 ? " publication" : " publications") : "No matching publications.") : "";
+  if (!search) {
+    status.textContent = "";
+  } else if (document.documentElement.lang === "zh-Hans") {
+    status.textContent = count ? `共 ${count} 篇论文` : "未找到匹配的论文。";
+  } else {
+    status.textContent = count ? count + (count === 1 ? " publication" : " publications") : "No matching publications.";
+  }
   clear.hidden = !search;
 }
 

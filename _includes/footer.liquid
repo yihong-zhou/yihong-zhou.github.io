@@ -5,8 +5,8 @@
 
   <div class="container site-footer-inner">
     {% unless page.layout == 'about' %}
-      <nav class="site-footer-links" aria-label="Contact and profile links">
-        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+      <nav class="site-footer-links" aria-label="{% if page.locale == 'zh' %}联系方式与个人主页{% else %}Contact and profile links{% endif %}">
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">{% if page.locale == 'zh' %}邮箱{% else %}Email{% endif %}</a>
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer">Scholar</a>
         <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -17,10 +17,10 @@
 
     <div class="site-footer-meta">
       <span>&copy; {{ site.time | date: '%Y' }} Yihong Zhou</span>
-      {% unless page.layout == 'about' %}<span>Oxford, United Kingdom</span>{% endunless %}
+      {% unless page.layout == 'about' %}<span>{% if page.locale == 'zh' %}英国牛津{% else %}Oxford, United Kingdom{% endif %}</span>{% endunless %}
       {% if site.back_to_top and page.back_to_top != false %}
         <a class="footer-top" href="#main-content">
-          <span class="lang-panel lang-panel-en">Back to top</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">返回顶部</span>
+          <span>{% if page.locale == 'zh' %}返回顶部{% else %}Back to top{% endif %}</span>
           <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
         </a>
       {% endif %}

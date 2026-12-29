@@ -43,16 +43,15 @@
     current = active;
   }
 
-  language?.addEventListener("click", () => {
-    const html = document.documentElement;
-    html.lang = html.lang === "en" ? "zh-Hans" : "en";
-    try {
-      sessionStorage.setItem("site-language", html.lang);
-    } catch {
-      // Switching the current page still works without browser storage.
-    }
-    updateNavigation();
-  });
+  if (language) {
+    const syncSection = () => {
+      language.hash = window.location.hash;
+    };
+    syncSection();
+    window.addEventListener("hashchange", syncSection);
+    // A publication search can clear the fragment with history.replaceState.
+    language.addEventListener("click", syncSection);
+  }
   window.addEventListener("scroll", updateNavigation, { passive: true });
   window.addEventListener("resize", updateNavigation);
   updateNavigation();

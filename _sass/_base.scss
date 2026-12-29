@@ -433,20 +433,6 @@ ul.task-list input[type="checkbox"] {
   text-align: left;
 }
 
-// Language controls for the homepage and CV.
-.lang-toggle-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-html:not([lang="zh-Hans"]) .lang-panel-zh,
-html[lang="zh-Hans"] .lang-panel-en,
-#cv-lang-en:checked ~ .cv-language-panels .cv-chinese,
-#cv-lang-zh:checked ~ .cv-language-panels .cv-english {
-  display: none;
-}
-
 @media (max-width: 576px) {
   body {
     overflow-x: hidden;

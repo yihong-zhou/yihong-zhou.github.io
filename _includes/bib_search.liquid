@@ -1,7 +1,9 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
+  {% assign search_label = 'Search publications' %}
+  {% if page.locale == 'zh' %}{% assign search_label = '搜索论文' %}{% endif %}
   <div class="publication-search" role="search">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="Search publications" aria-label="Search publications">
+    <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="{{ search_label }}" aria-label="{{ search_label }}">
   </div>
 {% endif %}

@@ -1,7 +1,7 @@
 ---
 ---
 {% assign highlight = page.featured_papers[entry.key] %}
-{% assign record = '/publications/' | relative_url | append: '#' | append: entry.key %}
+{% assign record = '/publications/' | prepend: page.lang_prefix | relative_url | append: '#' | append: entry.key %}
 <article class="home-paper">
   <a class="home-paper-figure" href="{{ record }}" tabindex="-1" aria-hidden="true">
     <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache }}" loading="lazy" alt="">
@@ -15,12 +15,11 @@
       {%- endfor -%}
     </p>
     <p class="home-paper-venue"><em>{{ entry.journal }}</em>, {{ entry.year }}</p>
-    <p class="lang-panel lang-panel-en">{{ highlight.en }}</p>
-    <p class="lang-panel lang-panel-zh" lang="zh-Hans">{{ highlight.zh }}</p>
+    <p class="lang-panel" lang="{{ page.lang }}">{{ highlight[page.locale] }}</p>
     <div class="home-paper-links">
       {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
       {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
-      {% if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif %}
+      {% if entry.code %}<a href="{{ entry.code }}">{% if page.locale == 'zh' %}代码{% else %}Code{% endif %}</a>{% endif %}
     </div>
   </div>
 </article>

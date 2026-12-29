@@ -7,6 +7,8 @@ description: Peer-reviewed work and preprints across power systems, optimization
 title_zh: 论文
 nav: true
 nav_order: 2
+description_zh: 周羿宏在电力系统、优化和人工智能领域的学术论文与预印本。
+bilingual: true
 ---
 
 <article class="publications-index-shell">
@@ -20,7 +22,7 @@ nav_order: 2
   {% if site.bib_search %}
     <div class="publication-results">
       <span id="bib-status" role="status"></span>
-      <button id="bib-clear" type="button" hidden>Show all</button>
+      <button id="bib-clear" type="button" hidden>{% if page.locale == 'zh' %}显示全部{% else %}Show all{% endif %}</button>
     </div>
   {% endif %}
   <div class="publications-index">

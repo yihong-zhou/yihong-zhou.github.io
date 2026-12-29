@@ -196,7 +196,7 @@
         </button>
       {% endif %}
       {% if entry.abstract %}
-        <button class="abstract" type="button" aria-controls="abstract-{{ entry.key }}" aria-expanded="false">Abstract</button>
+        <button class="abstract" type="button" aria-controls="abstract-{{ entry.key }}" aria-expanded="false">{% if page.locale == 'zh' %}摘要{% else %}Abstract{% endif %}</button>
       {% endif %}
       {% if entry.doi %}
         <a href="https://doi.org/{{ entry.doi }}">DOI</a>
@@ -240,7 +240,7 @@
         <a href="{{ entry.blog }}">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}">Code</a>
+        <a href="{{ entry.code }}">{% if page.locale == 'zh' %}代码{% else %}Code{% endif %}</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
@@ -257,7 +257,7 @@
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}">Website</a>
+        <a href="{{ entry.website }}">{% if page.locale == 'zh' %}网站{% else %}Website{% endif %}</a>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
@@ -341,7 +341,7 @@
               {% endif %}
 
               <i class="ai ai-google-scholar" aria-hidden="true"></i>
-              Google Scholar <span>{{ citation_count }} {% if citation_count == 1 %}citation{% else %}citations{% endif %}</span>
+              Google Scholar <span>{{ citation_count }} {% if page.locale == 'zh' %}次引用{% elsif citation_count == 1 %}citation{% else %}citations{% endif %}</span>
             </a>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}

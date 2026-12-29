@@ -239,7 +239,7 @@ ul.timeline li::before {
   font-weight: 600;
 }
 
-.cv-lang-labels label,
+.cv-lang-labels a,
 .cv-page-toolbar a {
   display: inline-flex;
   gap: 0.55rem;
@@ -249,24 +249,16 @@ ul.timeline li::before {
   cursor: pointer;
 }
 
-.cv-lang-labels label {
+.cv-lang-labels a {
   color: var(--global-text-color-light);
 }
 
-#cv-lang-en:checked ~ .cv-lang-labels label[for="cv-lang-en"],
-#cv-lang-zh:checked ~ .cv-lang-labels label[for="cv-lang-zh"],
-.cv-lang-labels label:hover {
+.cv-lang-labels a[aria-current],
+.cv-lang-labels a:hover {
   color: var(--global-link-color);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4rem;
-}
-
-@each $lang in en, zh {
-  #cv-lang-#{$lang}:focus-visible ~ .cv-lang-labels label[for="cv-lang-#{$lang}"] {
-    outline: 2px solid var(--global-link-color);
-    outline-offset: 3px;
-  }
 }
 
 .cv-language-panels {

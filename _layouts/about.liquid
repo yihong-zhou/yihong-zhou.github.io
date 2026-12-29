@@ -12,29 +12,30 @@ layout: default
       </div>
       <div class="home-identity">
         <h1 id="profile-name">
-          <span class="lang-panel lang-panel-en">Dr Yihong Zhou <span class="second-name" lang="zh-Hans">周羿宏</span></span>
-          <span class="lang-panel lang-panel-zh" lang="zh-Hans">周羿宏博士 <span class="second-name" lang="en">Yihong Zhou</span></span>
+          <span>{% if page.locale == 'zh' %}周羿宏博士 <span class="second-name" lang="en">Yihong Zhou</span>{% else %}Dr Yihong Zhou <span class="second-name" lang="zh-Hans">周羿宏</span>{% endif %}</span>
         </h1>
-        <p class="lang-panel lang-panel-en">
-          Postdoctoral Research Associate<span class="affiliation-comma">,</span> <a href="https://www.ox.ac.uk/">University of Oxford</a>
-        </p>
-        <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a>博士后研究员</p>
+        {% if page.locale == 'zh' %}
+          <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a>博士后研究员</p>
+        {% else %}
+          <p class="lang-panel lang-panel-en">
+            Postdoctoral Research Associate<span class="affiliation-comma">,</span> <a href="https://www.ox.ac.uk/">University of Oxford</a>
+          </p>
+        {% endif %}
       </div>
       <div class="home-bio">{{ content }}</div>
       <div class="home-contact">
-        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">{% if page.locale == 'zh' %}邮箱{% else %}Email{% endif %}</a>
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
-        <span class="lang-panel lang-panel-en"><a href="{{ english_cv }}">English CV</a></span>
-        <span class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="{{ chinese_cv }}">中文简历</a></span>
+        <span>{% if page.locale == 'zh' %}<a href="{{ chinese_cv }}">中文简历</a>{% else %}<a href="{{ english_cv }}">English CV</a>{% endif %}</span>
       </div>
     </section>
 
     <section id="publications" class="home-section">
       <div class="home-heading">
-        <h2><span class="lang-panel lang-panel-en">Selected publications</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">代表作</span></h2>
-        <a href="{{ '/publications/' | relative_url }}">
-          <span class="lang-panel lang-panel-en">All <span class="publications-label">publications</span></span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部论文</span>
+        <h2><span>{% if page.locale == 'zh' %}代表作{% else %}Selected publications{% endif %}</span></h2>
+        <a href="{{ '/publications/' | prepend: page.lang_prefix | relative_url }}">
+          <span>{% if page.locale == 'zh' %}全部论文{% else %}All <span class="publications-label">publications</span>{% endif %}</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
@@ -47,45 +48,43 @@ layout: default
 
     <section id="experience" class="home-section">
       <div class="home-heading">
-        <h2><span class="lang-panel lang-panel-en">Experience and education</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">工作与教育经历</span></h2>
+        <h2><span>{% if page.locale == 'zh' %}工作与教育经历{% else %}Experience and education{% endif %}</span></h2>
       </div>
       <ul class="home-background">
         <li>
           <img src="{{ '/assets/img/oxford-crest.png' | relative_url }}" loading="lazy" width="72" height="72" alt="">
-          <h3><span class="lang-panel lang-panel-en">University of Oxford</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">牛津大学</span></h3>
+          <h3><span>{% if page.locale == 'zh' %}牛津大学{% else %}University of Oxford{% endif %}</span></h3>
           <p>
-            <span class="lang-panel lang-panel-en">Postdoctoral Research Associate</span>
-            <span class="lang-panel lang-panel-zh" lang="zh-Hans">博士后研究员</span>
-            <span class="years"><span class="lang-panel lang-panel-en">2025&ndash;present</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">2025 年至今</span></span>
+            <span>{% if page.locale == 'zh' %}博士后研究员{% else %}Postdoctoral Research Associate{% endif %}</span>
+            <span class="years"><span>{% if page.locale == 'zh' %}2025 年至今{% else %}2025&ndash;present{% endif %}</span></span>
           </p>
           <p>
-            <span class="lang-panel lang-panel-en">Visiting PhD Student</span>
-            <span class="lang-panel lang-panel-zh" lang="zh-Hans">访问博士生</span>
+            <span>{% if page.locale == 'zh' %}访问博士生{% else %}Visiting PhD Student{% endif %}</span>
             <span class="years">2024&ndash;2025</span>
           </p>
         </li>
         <li>
           <img src="{{ '/assets/img/edinburgh-crest.png' | relative_url }}" loading="lazy" width="72" height="72" alt="">
-          <h3><span class="lang-panel lang-panel-en">University of Edinburgh</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">爱丁堡大学</span></h3>
+          <h3><span>{% if page.locale == 'zh' %}爱丁堡大学{% else %}University of Edinburgh{% endif %}</span></h3>
           <p class="doctoral-degree">
-            <span class="lang-panel lang-panel-en">PhD</span>
-            <span class="lang-panel lang-panel-zh" lang="zh-Hans">博士</span>
-            <span class="thesis lang-panel lang-panel-en">Thesis: <a href="{{ '/publications/' | relative_url }}#zhou2025unlocking">Unlocking Grid Flexibility of Distributed Energy Resources</a></span>
-            <span class="thesis lang-panel lang-panel-zh" lang="zh-Hans"><a href="{{ '/publications/' | relative_url }}#zhou2025unlocking">博士论文</a>研究分布式能源的电网灵活性。</span>
+            <span>{% if page.locale == 'zh' %}博士{% else %}PhD{% endif %}</span>
+            {% if page.locale == 'zh' %}
+              <span class="thesis lang-panel lang-panel-zh" lang="zh-Hans"><a href="{{ '/publications/' | prepend: page.lang_prefix | relative_url }}#zhou2025unlocking">博士论文</a>研究分布式能源的电网灵活性。</span>
+            {% else %}
+              <span class="thesis lang-panel lang-panel-en">Thesis: <a href="{{ '/publications/' | prepend: page.lang_prefix | relative_url }}#zhou2025unlocking">Unlocking Grid Flexibility of Distributed Energy Resources</a></span>
+            {% endif %}
             <span class="years">2021&ndash;2025</span>
           </p>
           <p>
-            <span class="lang-panel lang-panel-en">MSc in Artificial Intelligence</span>
-            <span class="lang-panel lang-panel-zh" lang="zh-Hans">人工智能硕士</span>
+            <span>{% if page.locale == 'zh' %}人工智能硕士{% else %}MSc in Artificial Intelligence{% endif %}</span>
             <span class="years">2020&ndash;2021</span>
           </p>
         </li>
         <li>
           <img src="{{ '/assets/img/ncepu-crest.png' | relative_url }}" loading="lazy" width="72" height="72" alt="">
-          <h3><span class="lang-panel lang-panel-en">North China Electric Power University</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">华北电力大学</span></h3>
+          <h3><span>{% if page.locale == 'zh' %}华北电力大学{% else %}North China Electric Power University{% endif %}</span></h3>
           <p>
-            <span class="lang-panel lang-panel-en">BEng in Electrical Engineering and its Automation</span>
-            <span class="lang-panel lang-panel-zh" lang="zh-Hans">电气工程及其自动化学士</span>
+            <span>{% if page.locale == 'zh' %}电气工程及其自动化学士{% else %}BEng in Electrical Engineering and its Automation{% endif %}</span>
             <span class="years">2016&ndash;2020</span>
           </p>
         </li>
@@ -99,9 +98,9 @@ layout: default
     {% if page.announcements.enabled and site.news != blank %}
       <section id="news" class="home-section">
         <div class="home-heading">
-          <h2><span class="lang-panel lang-panel-en">News</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">近期动态</span></h2>
-          <a href="{{ '/news/' | relative_url }}">
-            <span class="lang-panel lang-panel-en">Archive</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部动态</span>
+          <h2><span>{% if page.locale == 'zh' %}近期动态{% else %}News{% endif %}</span></h2>
+          <a href="{{ '/news/' | prepend: page.lang_prefix | relative_url }}">
+            <span>{% if page.locale == 'zh' %}全部动态{% else %}Archive{% endif %}</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -112,9 +111,9 @@ layout: default
 
     <section id="talks" class="home-section">
       <div class="home-heading">
-        <h2><span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span></h2>
-        <a href="{{ '/talks/' | relative_url }}">
-          <span class="lang-panel lang-panel-en">All talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部报告</span>
+        <h2><span>{% if page.locale == 'zh' %}学术报告{% else %}Talks{% endif %}</span></h2>
+        <a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}">
+          <span>{% if page.locale == 'zh' %}全部报告{% else %}All talks{% endif %}</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
@@ -122,11 +121,10 @@ layout: default
         {% for talk in site.data.talks limit: 3 %}
           {% assign talk_id = talk.en.title | slugify | prepend: 'talk-' %}
           <li>
-            <a href="{{ '/talks/' | relative_url }}#{{ talk.id | default: talk_id }}">
-              <span class="lang-panel lang-panel-en">{{ talk.en.title }}</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">{{ talk.zh.title }}</span>
+            <a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}#{{ talk.id | default: talk_id }}">
+              {{ talk[page.locale].title }}
             </a>
-            <p class="lang-panel lang-panel-en">{{ talk.en.venue }}</p>
-            <p class="lang-panel lang-panel-zh" lang="zh-Hans">{{ talk.zh.venue }}</p>
+            <p>{{ talk[page.locale].venue }}</p>
           </li>
         {% endfor %}
       </ul>
@@ -134,11 +132,11 @@ layout: default
 
     <section id="service" class="home-section">
       <div class="home-heading">
-        <h2><span class="lang-panel lang-panel-en">Academic service</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术服务</span></h2>
+        <h2><span>{% if page.locale == 'zh' %}学术服务{% else %}Academic service{% endif %}</span></h2>
       </div>
       <dl class="academic-list">
         <div>
-          <dt><span class="lang-panel lang-panel-en">Journal reviewer</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">期刊审稿</span></dt>
+          <dt><span>{% if page.locale == 'zh' %}期刊审稿{% else %}Journal reviewer{% endif %}</span></dt>
           <dd lang="en">
             <em>Joule</em>, <em>Nature Communications</em>, <em>IEEE Transactions on Power Systems</em>,
             <em>IEEE Transactions on Smart Grid</em>, <em>IEEE Transactions on Energy Markets, Policy and Regulation</em>,
@@ -147,49 +145,67 @@ layout: default
           </dd>
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Conference reviewer</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">会议审稿</span></dt>
+          <dt><span>{% if page.locale == 'zh' %}会议审稿{% else %}Conference reviewer{% endif %}</span></dt>
           <dd lang="en">Power Systems Computation Conference (PSCC) and IEEE Power &amp; Energy Society General Meeting (PESGM).</dd>
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Session chair</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">分会主席</span></dt>
-          <dd class="lang-panel lang-panel-en">Special Session Chair, IEEE EI<sup>2</sup> (Shanghai) and IEEE I&amp;CPS Asia (Kunming), 2026. Session Chair, <a href="{{ '/talks/' | relative_url }}#talk-gw4-exeter-workshop">GW4 Exeter Workshop</a>, 2025.</dd>
-          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年担任 IEEE EI<sup>2</sup>（上海）及 IEEE I&amp;CPS Asia（昆明）专题分会主席，2025 年担任 <a href="{{ '/talks/' | relative_url }}#talk-gw4-exeter-workshop">GW4 埃克塞特研讨会</a>分会主席。</dd>
+          <dt><span>{% if page.locale == 'zh' %}分会主席{% else %}Session chair{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年担任 IEEE EI<sup>2</sup>（上海）及 IEEE I&amp;CPS Asia（昆明）专题分会主席，2025 年担任 <a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}#talk-gw4-exeter-workshop">GW4 埃克塞特研讨会</a>分会主席。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">Special Session Chair, IEEE EI<sup>2</sup> (Shanghai) and IEEE I&amp;CPS Asia (Kunming), 2026. Session Chair, <a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}#talk-gw4-exeter-workshop">GW4 Exeter Workshop</a>, 2025.</dd>
+          {% endif %}
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Workshop organiser</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研讨会组织</span></dt>
-          <dd class="lang-panel lang-panel-en">Organiser and Chair, <a href="{{ '/talks/' | relative_url }}#sageflex-workshop">Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility</a>, 2025.</dd>
-          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2025 年在牛津大学组织并主持<a href="{{ '/talks/' | relative_url }}#sageflex-workshop">“面向电网边缘灵活性的安全 AI 智能体”研讨会</a>。</dd>
+          <dt><span>{% if page.locale == 'zh' %}研讨会组织{% else %}Workshop organiser{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2025 年在牛津大学组织并主持<a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}#sageflex-workshop">“面向电网边缘灵活性的安全 AI 智能体”研讨会</a>。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">Organiser and Chair, <a href="{{ '/talks/' | prepend: page.lang_prefix | relative_url }}#sageflex-workshop">Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility</a>, 2025.</dd>
+          {% endif %}
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Panelist</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">圆桌嘉宾</span></dt>
-          <dd class="lang-panel lang-panel-en">IRTF SUSTAIN RG Workshop (Passau), London Climate Action Week and IEEE PES International Meeting (Hong Kong), 2026.</dd>
-          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参加 IRTF SUSTAIN 研究组研讨会（帕绍）、伦敦气候行动周和 IEEE PES 国际会议（香港）的圆桌讨论。</dd>
+          <dt><span>{% if page.locale == 'zh' %}圆桌嘉宾{% else %}Panelist{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参加 IRTF SUSTAIN 研究组研讨会（帕绍）、伦敦气候行动周和 IEEE PES 国际会议（香港）的圆桌讨论。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">IRTF SUSTAIN RG Workshop (Passau), London Climate Action Week and IEEE PES International Meeting (Hong Kong), 2026.</dd>
+          {% endif %}
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Policy contributions</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">政策贡献</span></dt>
-          <dd class="lang-panel lang-panel-en">Co-author of <a href="https://committees.parliament.uk/writtenevidence/164756/html/">written evidence DCU0033</a> on data centre sustainability for the UK Parliament Environmental Audit Committee, 2026.</dd>
-          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参与撰写提交给英国议会环境审计委员会的英国数据中心可持续发展调查<a href="https://committees.parliament.uk/writtenevidence/164756/html/">书面证据 DCU0033</a>。</dd>
+          <dt><span>{% if page.locale == 'zh' %}政策贡献{% else %}Policy contributions{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参与撰写提交给英国议会环境审计委员会的英国数据中心可持续发展调查<a href="https://committees.parliament.uk/writtenevidence/164756/html/">书面证据 DCU0033</a>。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">Co-author of <a href="https://committees.parliament.uk/writtenevidence/164756/html/">written evidence DCU0033</a> on data centre sustainability for the UK Parliament Environmental Audit Committee, 2026.</dd>
+          {% endif %}
         </div>
         <div>
-          <dt><span class="lang-panel lang-panel-en">Oxford</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">牛津大学</span></dt>
-          <dd class="lang-panel lang-panel-en">I’ve co-supervised three DPhil students and five MSc and undergraduate dissertation projects. I manage the servers and shared coding environment for the Power Systems Architecture Lab.</dd>
-          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">我参与指导了 3 名博士生，以及 5 项硕士论文和本科毕业设计，并负责维护电力系统架构实验室的服务器和共享开发环境。</dd>
+          <dt><span>{% if page.locale == 'zh' %}牛津大学{% else %}Oxford{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">我参与指导了 3 名博士生，以及 5 项硕士论文和本科毕业设计，并负责维护电力系统架构实验室的服务器和共享开发环境。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">I’ve co-supervised three DPhil students and five MSc and undergraduate dissertation projects. I manage the servers and shared coding environment for the Power Systems Architecture Lab.</dd>
+          {% endif %}
         </div>
       </dl>
       <div class="home-contact">
-        <a href="{{ '/teaching/' | relative_url }}"><span class="lang-panel lang-panel-en">Teaching</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">教学</span></a>
+        <a href="{{ '/teaching/' | prepend: page.lang_prefix | relative_url }}"><span>{% if page.locale == 'zh' %}教学{% else %}Teaching{% endif %}</span></a>
       </div>
     </section>
 
     <section id="contact" class="home-section">
       <div class="home-heading">
-        <h2><span class="lang-panel lang-panel-en">Contact</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">联系方式</span></h2>
+        <h2><span>{% if page.locale == 'zh' %}联系方式{% else %}Contact{% endif %}</span></h2>
       </div>
-      <p class="lang-panel lang-panel-en"><a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>, <a href="https://www.ox.ac.uk/">University of Oxford</a></p>
-      <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a><a href="https://psaloxford.github.io/">电力系统架构实验室</a></p>
+      {% if page.locale == 'zh' %}
+        <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a><a href="https://psaloxford.github.io/">电力系统架构实验室</a></p>
+      {% else %}
+        <p class="lang-panel lang-panel-en"><a href="https://psaloxford.github.io/">Power Systems Architecture Lab</a>, <a href="https://www.ox.ac.uk/">University of Oxford</a></p>
+      {% endif %}
       <div class="home-contact">
-        <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
-        <a href="{{ '/collaboration/' | relative_url }}"><span class="lang-panel lang-panel-en">Collaboration</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研究合作</span></a>
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">{% if page.locale == 'zh' %}邮箱{% else %}Email{% endif %}</a>
+        <a href="{{ '/collaboration/' | prepend: page.lang_prefix | relative_url }}"><span>{% if page.locale == 'zh' %}研究合作{% else %}Collaboration{% endif %}</span></a>
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>

@@ -6,18 +6,19 @@ title_zh: 简历
 nav: true
 nav_order: 5
 description: English and Chinese CVs of Dr Yihong Zhou, University of Oxford.
+description_zh: 周羿宏的中文简历，涵盖教育经历、研究工作、论文及学术服务。
+bilingual: true
 ---
 
 <article class="cv-page-shell">
-  <h1 class="post-title">Curriculum vitae</h1>
-  <input class="lang-toggle-input" type="radio" name="cv-lang" id="cv-lang-en" checked>
-  <input class="lang-toggle-input" type="radio" name="cv-lang" id="cv-lang-zh">
-  <div class="cv-lang-labels" role="group" aria-label="CV language">
-    <label for="cv-lang-en">English CV</label>
-    <label for="cv-lang-zh" lang="zh-Hans">中文简历</label>
+  <h1 class="post-title">{% if page.locale == 'zh' %}个人简历{% else %}Curriculum vitae{% endif %}</h1>
+  <div class="cv-lang-labels" role="group" aria-label="{% if page.locale == 'zh' %}简历语言{% else %}CV language{% endif %}">
+    <a href="{{ page.english_url | relative_url }}" lang="en" hreflang="en"{% if page.locale == 'en' %} aria-current="page"{% endif %}>English CV</a>
+    <a href="{{ page.chinese_url | relative_url }}" lang="zh-Hans" hreflang="zh-Hans"{% if page.locale == 'zh' %} aria-current="page"{% endif %}>中文简历</a>
   </div>
 
   <div class="language-panels cv-language-panels">
+    {% if page.locale == 'en' %}
     <section class="cv-english" lang="en">
       {% assign pdf = '/assets/pdf/Yihong_Zhou_CV_en.pdf' | relative_url | bust_file_cache %}
       <div class="cv-page-toolbar">
@@ -33,7 +34,7 @@ description: English and Chinese CVs of Dr Yihong Zhou, University of Oxford.
         <img src="{{ '/assets/pdf/Yihong_Zhou_CV_en.png' | relative_url | bust_file_cache }}" width="1323" height="1871" alt="First page of Yihong Zhou’s CV. Open full PDF.">
       </a>
     </section>
-
+    {% else %}
     <section class="cv-chinese" lang="zh-Hans">
       {% assign pdf = '/assets/pdf/Yihong_Zhou_CV_zh.pdf' | relative_url | bust_file_cache %}
       <div class="cv-page-toolbar">
@@ -49,5 +50,6 @@ description: English and Chinese CVs of Dr Yihong Zhou, University of Oxford.
         <img src="{{ '/assets/pdf/Yihong_Zhou_CV_zh.png' | relative_url | bust_file_cache }}" width="1323" height="1871" alt="周羿宏简历首页，打开完整 PDF">
       </a>
     </section>
+    {% endif %}
   </div>
 </article>
