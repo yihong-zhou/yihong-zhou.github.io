@@ -8,8 +8,8 @@ interests:
       zh: AI 数据中心
     intro: data_centres
     references:
-      - {label: IEEE TIA, key: zhou2026gridintelligent}
-      - {label: IEEE Energy Sustainability Magazine, key: morstyn2025multiscale}
+      - {label: IEEE TIA, url: https://ieeexplore.ieee.org/document/11457687}
+      - {label: IEEE Energy Sustainability Magazine, url: https://ieeexplore.ieee.org/document/11367142}
   - title:
       en: Large-scale power grid operation
       zh: 大规模电网运行
@@ -17,9 +17,9 @@ interests:
       en: I'm interested in solving the increasingly large-scale power system operation problems that we are facing over the next few decades.
       zh: 我感兴趣的是如何解决未来几十年我们将面临的规模越来越大的电力系统运行问题。
     references:
-      - {label: GradMAP, key: zhou2026gradmap}
-      - {label: FICA, key: zhou2025fica}
-      - {label: IEEE TPWRS (Aggregation), key: zhou2024aggregated}
+      - {label: GradMAP, url: https://arxiv.org/abs/2604.24549}
+      - {label: FICA, url: https://arxiv.org/abs/2506.18806}
+      - {label: IEEE TPWRS (Aggregation), url: https://ieeexplore.ieee.org/document/10506998}
   - title:
       en: Large-scale learning and optimisation methods
       zh: 大规模学习与优化方法
@@ -28,5 +28,5 @@ interests:
       zh: 我研究可扩展的多智能体学习方法，以及更快、高质量的电网优化（近似）方法。
     references:
       - {label: SAGEflex, forthcoming: true}
-      - {label: GradMAP, key: zhou2026gradmap}
-      - {label: INFORMS JoC, key: zhou2024strengthened}
+      - {label: GradMAP, url: https://arxiv.org/abs/2604.24549}
+      - {label: INFORMS JoC, url: https://pubsonline.informs.org/doi/10.1287/ijoc.2024.1073}

@@ -132,7 +132,7 @@ layout: default
 
     <section id="service" class="home-section">
       <div class="home-heading">
-        <h2><span>{% if page.locale == 'zh' %}学术服务{% else %}Academic service{% endif %}</span></h2>
+        <h2><span>{% if page.locale == 'zh' %}学术服务与教学{% else %}Academic service and teaching{% endif %}</span></h2>
       </div>
       <dl class="academic-list">
         <div>
@@ -180,18 +180,23 @@ layout: default
             <dd class="lang-panel lang-panel-en">Co-author of <a href="https://committees.parliament.uk/writtenevidence/164756/html/">written evidence DCU0033</a> on data centre sustainability for the UK Parliament Environmental Audit Committee, 2026.</dd>
           {% endif %}
         </div>
-        <div>
-          <dt><span>{% if page.locale == 'zh' %}牛津大学{% else %}Oxford{% endif %}</span></dt>
+        <div id="teaching">
+          <dt><span>{% if page.locale == 'zh' %}牛津大学学生指导{% else %}Supervision at Oxford{% endif %}</span></dt>
           {% if page.locale == 'zh' %}
             <dd class="lang-panel lang-panel-zh" lang="zh-Hans">我参与指导了 3 名博士生，以及 5 项硕士论文和本科毕业设计，并负责维护电力系统架构实验室的服务器和共享开发环境。</dd>
           {% else %}
             <dd class="lang-panel lang-panel-en">I’ve co-supervised three DPhil students and five MSc and undergraduate dissertation projects. I manage the servers and shared coding environment for the Power Systems Architecture Lab.</dd>
           {% endif %}
         </div>
+        <div>
+          <dt><span>{% if page.locale == 'zh' %}爱丁堡大学教学{% else %}Teaching at Edinburgh{% endif %}</span></dt>
+          {% if page.locale == 'zh' %}
+            <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2022 至 2023 年，我担任《数据分析与机器学习》和《分布式能源与智能电网》两门课的助教。2023 年获爱丁堡大学学生会（EUSA）教学奖“杰出课程”提名。</dd>
+          {% else %}
+            <dd class="lang-panel lang-panel-en">Teaching Assistant for <em>Data Analysis and Machine Learning</em> and <em>Distributed Energy Resources and Smart Grids</em> (2022–2023). Nominated for the EUSA Teaching Awards in the Outstanding Course category (2023).</dd>
+          {% endif %}
+        </div>
       </dl>
-      <div class="home-contact">
-        <a href="{{ '/teaching/' | prepend: page.lang_prefix | relative_url }}"><span>{% if page.locale == 'zh' %}教学{% else %}Teaching{% endif %}</span></a>
-      </div>
     </section>
 
     <section id="contact" class="home-section">

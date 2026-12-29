@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /teaching/
+bilingual: true
+sitemap: false
+title: Academic service and teaching
+title_zh: 学术服务与教学
+description_zh: 牛津大学学生指导与爱丁堡大学教学经历。
+---
+{% assign home = '/' | prepend: page.lang_prefix | relative_url %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }}</title>
+    <link rel="canonical" href="{{ '/' | prepend: page.lang_prefix | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ home }}#teaching">
+  </head>
+  <body>
+    <a href="{{ home }}#teaching">{{ page.title }}</a>
+  </body>
+</html>

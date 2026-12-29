@@ -13,10 +13,7 @@ description_zh: 与牛津大学周羿宏开展研究合作，方向包括人工�
 
 <article class="language-panels academic-page">
   <header class="collab-intro">
-    {% capture workshop_caption %}
-      <span>{% if page.locale == 'zh' %}FleXEdge 研讨会，牛津，2026 年 2 月{% else %}FleXEdge workshop, Oxford, February 2026{% endif %}</span>
-    {% endcapture %}
-    {% include figure.liquid path="/assets/img/202602FlexEdge.jpg" loading="eager" sizes="(max-width: 480px) 95vw, (max-width: 767px) 448px, 320px" alt="FleXEdge researchers at the University of Oxford" caption=workshop_caption cache_bust=true %}
+    {% include figure.liquid path="/assets/img/grid-circuits.jpg" loading="eager" sizes="(max-width: 480px) 95vw, (max-width: 767px) 448px, 320px" alt="" cache_bust=true %}
     <div class="home-bio">
       <h1 class="post-title">{{ page.title }}</h1>
       {% if page.locale == 'zh' %}
@@ -39,10 +36,6 @@ description_zh: 与牛津大学周羿宏开展研究合作，方向包括人工�
   <section class="home-section">
     <div class="home-heading">
       <h2><span>{% if page.locale == 'zh' %}研究方向{% else %}Research interests{% endif %}</span></h2>
-      <a href="{{ '/publications/' | prepend: page.lang_prefix | relative_url }}">
-        <span>{% if page.locale == 'zh' %}相关论文{% else %}Publications{% endif %}</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
     </div>
     {% assign lang = page.locale %}
     <dl class="academic-list lang-panel lang-panel-{{ lang }}" lang="{{ page.lang }}">
@@ -52,17 +45,20 @@ description_zh: 与牛津大学周羿宏开展研究合作，方向包括人工�
           <dd>
             {% assign description = topic.description | default: site.data.research[topic.intro] %}
             <p>{{ description[lang] }}</p>
-            <ul class="research-refs" aria-label="{% if lang == 'zh' %}参考文献{% else %}References{% endif %}">
-              {% for ref in topic.references %}
-                <li{% if ref.forthcoming %} class="forthcoming"{% endif %}>
-                  {% if ref.forthcoming %}
-                    {{ ref.label }} {% if lang == 'zh' %}（即将发布）{% else %}(to be released soon){% endif %}
-                  {% else %}
-                    <a href="{{ '/publications/' | prepend: page.lang_prefix | relative_url }}#{{ ref.key }}">{{ ref.label }}</a>
-                  {% endif %}
-                </li>
-              {% endfor %}
-            </ul>
+            <div class="research-refs">
+              <span id="related-{{ forloop.index }}">{% if lang == 'zh' %}相关工作：{% else %}Related work:{% endif %}</span>
+              <ul aria-labelledby="related-{{ forloop.index }}">
+                {% for ref in topic.references %}
+                  <li{% if ref.forthcoming %} class="forthcoming"{% endif %}>
+                    {% if ref.forthcoming %}
+                      {{ ref.label }} {% if lang == 'zh' %}（即将发布）{% else %}(to be released soon){% endif %}
+                    {% else %}
+                      <a href="{{ ref.url | escape }}">{{ ref.label }}</a>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
           </dd>
         </div>
       {% endfor %}
