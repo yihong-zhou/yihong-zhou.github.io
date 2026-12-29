@@ -48,7 +48,6 @@ layout: default
     <section id="experience" class="home-section">
       <div class="home-heading">
         <h2><span class="lang-panel lang-panel-en">Experience and education</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">工作与教育经历</span></h2>
-        <a href="{{ '/cv/' | relative_url }}">CV <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <ul class="home-background">
         <li>
@@ -89,6 +88,10 @@ layout: default
           </div>
         </li>
       </ul>
+      <div class="home-contact">
+        <a href="{{ english_cv }}">English CV</a>
+        <a href="{{ chinese_cv }}" lang="zh-Hans">中文简历</a>
+      </div>
     </section>
 
     {% if page.announcements.enabled and site.news != blank %}
@@ -105,26 +108,74 @@ layout: default
       </section>
     {% endif %}
 
+    <section id="talks" class="home-section">
+      <div class="home-heading">
+        <h2><span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span></h2>
+        <a href="{{ '/talks/' | relative_url }}">
+          <span class="lang-panel lang-panel-en">All talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">全部报告</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <ul class="home-talks">
+        {% for talk in site.data.talks limit: 3 %}
+          {% assign talk_id = talk.en.title | slugify | prepend: 'talk-' %}
+          <li>
+            <a href="{{ '/talks/' | relative_url }}#{{ talk.id | default: talk_id }}">
+              <span class="lang-panel lang-panel-en">{{ talk.en.title }}</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">{{ talk.zh.title }}</span>
+            </a>
+            <p class="lang-panel lang-panel-en">{{ talk.en.venue }}</p>
+            <p class="lang-panel lang-panel-zh" lang="zh-Hans">{{ talk.zh.venue }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
     <section id="service" class="home-section">
       <div class="home-heading">
         <h2><span class="lang-panel lang-panel-en">Academic service</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术服务</span></h2>
       </div>
-      <ul class="home-timeline">
-        <li>
-          <time datetime="2026">2026</time>
-          <span class="lang-panel lang-panel-en">Special Session Chair, IEEE EI<sup>2</sup> (Shanghai) and IEEE I&amp;CPS Asia (Kunming).</span>
-          <span class="lang-panel lang-panel-zh" lang="zh-Hans">IEEE EI<sup>2</sup>（上海）及 IEEE I&amp;CPS Asia（昆明）专题分会主席。</span>
-        </li>
-        <li>
-          <time datetime="2025">2025</time>
-          <span class="lang-panel lang-panel-en">Organiser and Chair, Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility.</span>
-          <span class="lang-panel lang-panel-zh" lang="zh-Hans">在牛津大学组织并主持“面向电网边缘灵活性的安全 AI 智能体”研讨会。</span>
-        </li>
-      </ul>
+      <dl class="academic-list">
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Journal reviewer</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">期刊审稿</span></dt>
+          <dd lang="en">
+            <em>Joule</em>, <em>Nature Communications</em>, <em>IEEE Transactions on Power Systems</em>,
+            <em>IEEE Transactions on Smart Grid</em>, <em>IEEE Transactions on Energy Markets, Policy and Regulation</em>,
+            <em>IEEE Transactions on Industry Applications</em>, <em>IEEE Transactions on Industrial Informatics</em>
+            and <em>Electric Power Systems Research</em>.
+          </dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Conference reviewer</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">会议审稿</span></dt>
+          <dd lang="en">Power Systems Computation Conference (PSCC) and IEEE Power &amp; Energy Society General Meeting (PESGM).</dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Session chair</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">分会主席</span></dt>
+          <dd class="lang-panel lang-panel-en">Special Session Chair, IEEE EI<sup>2</sup> (Shanghai) and IEEE I&amp;CPS Asia (Kunming), 2026. Session Chair, <a href="{{ '/talks/' | relative_url }}#talk-gw4-exeter-workshop">GW4 Exeter Workshop</a>, 2025.</dd>
+          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年担任 IEEE EI<sup>2</sup>（上海）及 IEEE I&amp;CPS Asia（昆明）专题分会主席，2025 年担任 <a href="{{ '/talks/' | relative_url }}#talk-gw4-exeter-workshop">GW4 埃克塞特研讨会</a>分会主席。</dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Workshop organiser</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研讨会组织</span></dt>
+          <dd class="lang-panel lang-panel-en">Organiser and Chair, <a href="{{ '/talks/' | relative_url }}#sageflex-workshop">Oxford Workshop on Safeguarded AI Agents for Grid-Edge Flexibility</a>, 2025.</dd>
+          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2025 年在牛津大学组织并主持<a href="{{ '/talks/' | relative_url }}#sageflex-workshop">“面向电网边缘灵活性的安全 AI 智能体”研讨会</a>。</dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Panelist</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">圆桌嘉宾</span></dt>
+          <dd class="lang-panel lang-panel-en">IRTF SUSTAIN RG Workshop (Passau), London Climate Action Week and IEEE PES International Meeting (Hong Kong), 2026.</dd>
+          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参加 IRTF SUSTAIN 研究组研讨会（帕绍）、伦敦气候行动周和 IEEE PES 国际会议（香港）的圆桌讨论。</dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Policy contributions</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">政策贡献</span></dt>
+          <dd class="lang-panel lang-panel-en">Co-author of <a href="https://committees.parliament.uk/writtenevidence/164756/html/">written evidence DCU0033</a> on data centre sustainability for the UK Parliament Environmental Audit Committee, 2026.</dd>
+          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">2026 年参与撰写提交给英国议会环境审计委员会的英国数据中心可持续发展调查<a href="https://committees.parliament.uk/writtenevidence/164756/html/">书面证据 DCU0033</a>。</dd>
+        </div>
+        <div>
+          <dt><span class="lang-panel lang-panel-en">Oxford</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">牛津大学</span></dt>
+          <dd class="lang-panel lang-panel-en">I’ve co-supervised three DPhil students and five MSc and undergraduate dissertation projects. I manage the servers and shared coding environment for the Power Systems Architecture Lab.</dd>
+          <dd class="lang-panel lang-panel-zh" lang="zh-Hans">我参与指导了 3 名博士生，以及 5 项硕士论文和本科毕业设计，并负责维护电力系统架构实验室的服务器和共享开发环境。</dd>
+        </div>
+      </dl>
       <div class="home-contact">
         <a href="{{ '/teaching/' | relative_url }}"><span class="lang-panel lang-panel-en">Teaching</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">教学</span></a>
-        <a href="{{ '/talks/' | relative_url }}"><span class="lang-panel lang-panel-en">Talks</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">学术报告</span></a>
-        <a href="{{ '/collaboration/' | relative_url }}"><span class="lang-panel lang-panel-en">Collaboration</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研究合作</span></a>
       </div>
     </section>
 
@@ -136,13 +187,12 @@ layout: default
       <p class="lang-panel lang-panel-zh" lang="zh-Hans"><a href="https://www.ox.ac.uk/">牛津大学</a><a href="https://psaloxford.github.io/">电力系统架构实验室</a></p>
       <div class="home-contact">
         <a href="mailto:{{ site.data.socials.email | encode_email }}">Email</a>
+        <a href="{{ '/collaboration/' | relative_url }}"><span class="lang-panel lang-panel-en">Collaboration</span><span class="lang-panel lang-panel-zh" lang="zh-Hans">研究合作</span></a>
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
         <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
         <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}">ResearchGate</a>
-        <a href="{{ english_cv }}">English CV</a>
-        <a href="{{ chinese_cv }}" lang="zh-Hans">中文简历</a>
       </div>
     </section>
   </div>

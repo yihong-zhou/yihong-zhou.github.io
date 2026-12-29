@@ -17,7 +17,8 @@ bilingual: true
     <section class="home-section">
       <div class="home-heading"><h2>{{ year.name }}</h2></div>
       {% for talk in year.items %}
-        <article class="talk-entry"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
+        {% assign talk_id = talk.en.title | slugify | prepend: 'talk-' %}
+        <article class="talk-entry" id="{{ talk.id | default: talk_id }}">
           {% if talk.image %}
             {% assign photo = talk.image | prepend: '/assets/img/' %}
             {% include figure.liquid path=photo sizes="(max-width: 767px) 95vw, 272px" zoomable=true alt=talk.alt %}
