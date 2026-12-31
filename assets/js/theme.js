@@ -1,26 +1,20 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Follow the system until the visitor chooses the opposite theme.
+// Each page starts dark. Manual changes last only for this page view.
+let determineComputedTheme = () => document.documentElement.dataset.theme || "dark";
+
 let toggleThemeSetting = () => {
-  const next = determineComputedTheme() === "dark" ? "light" : "dark";
-  const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  setThemeSetting(next === system ? "system" : next);
+  setThemeSetting(determineComputedTheme() === "dark" ? "light" : "dark");
 };
 
-// Change the theme setting and apply the theme.
-let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
-
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
-  applyTheme();
+let setThemeSetting = (theme) => {
+  transTheme();
+  applyTheme(theme);
 };
 
 // Apply the computed dark or light theme to the website.
-let applyTheme = () => {
-  let theme = determineComputedTheme();
-
-  if (document.documentElement.hasAttribute("data-theme")) transTheme();
+let applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme;
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -50,8 +44,6 @@ let applyTheme = () => {
   if (typeof vegaEmbed !== "undefined") {
     setVegaLiteTheme(theme);
   }
-
-  document.documentElement.setAttribute("data-theme", theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -247,49 +239,11 @@ let transTheme = () => {
   }, 180);
 };
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
-  }
-  return themeSetting;
-};
-
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
-  } else {
-    return themeSetting;
-  }
-};
-
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  applyTheme("dark");
 
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
-  });
-
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("light-toggle")?.addEventListener("click", toggleThemeSetting);
   });
 };
 
